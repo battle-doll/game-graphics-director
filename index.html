@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  /><link rel="icon" href="data:," />
+  <title>Night Run / 09 · Game Graphics Director</title>
+  <meta name="description" content="Drive a supercar through a rain-soaked city. A playable WebGL2 racing demo with keyboard and touch controls." />
+  <meta property="og:title" content="Night Run / 09 · Play in your browser" />
+  <meta property="og:description" content="Rain, city lights and twin turbines. Race 900 m on a midnight expressway." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://battle-doll.github.io/game-graphics-director/cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" as="image" crossorigin="anonymous" href="./asphalt_02_diff_1k.jpg" />
+  <link rel="preload" as="image" crossorigin="anonymous" href="./asphalt_02_nor_gl_1k.jpg" />
+  <link rel="preload" as="image" crossorigin="anonymous" href="./asphalt_02_rough_1k.jpg" />
+  <link rel="preload" as="image" crossorigin="anonymous" href="./concrete_wall_007_diff_1k.jpg" />
+  <link rel="preload" as="image" crossorigin="anonymous" href="./concrete_wall_007_nor_gl_1k.jpg" />
+  <link rel="preload" as="image" crossorigin="anonymous" href="./concrete_wall_007_rough_1k.jpg" />
+  <link rel="preload" as="image" crossorigin="anonymous" href="./facade.png" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #081124;
+      color: white;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+    main,
+    main > canvas,
+    #react {
+      width: 100% !important;
+      height: 100% !important;
+      position: absolute;
+      inset: 0;
+    }
+    main > canvas {
+      object-fit: contain;
+    }
+    header,
+    footer,
+    aside,
+    nav,
+    #finish {
+      position: absolute;
+      z-index: 2;
+    }
+    header {
+      top: 4%;
+      left: 3.5%;
+      text-shadow:
+        0 2px 10px #0e1a39,
+        0 1px 3px #001331;
+    }
+    b {
+      font-size: clamp(13px, 2.1vw, 26px);
+      font-weight: 950;
+      font-style: italic;
+      letter-spacing: -0.04em;
+    }
+    i {
+      color: #a5fff5;
+    }
+    output {
+      display: block;
+      font-size: clamp(12px, 1.5vw, 20px);
+      margin-top: 5px;
+      letter-spacing: 0.06em;
+      font-weight: bold;
+      font-variant-numeric: tabular-nums;
+    }
+    aside {
+      top: 4%;
+      right: 3.5%;
+      text-align: right;
+    }
+    button,
+    select {
+      background: #0a1432db;
+      color: white;
+      border: 1px solid #fff5;
+      font: bold 13px Arial;
+      border-radius: 8px;
+      padding: 10px;
+      cursor: pointer;
+    }
+    button:hover {
+      color: #affff4;
+    }
+    section {
+      display: grid;
+      background: #0b142bf5;
+      margin-top: 6px;
+      text-align: left;
+      border-radius: 10px;
+      gap: 9px;
+      padding: 16px;
+      font-size: 14px;
+      max-height: 73vh;
+      overflow: auto;
+    }
+    footer {
+      bottom: 4%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      font-weight: bold;
+      background: #081632ad;
+      white-space: nowrap;
+      border-radius: 6px;
+      padding: 9px 16px;
+    }
+    nav,
+    [hidden] {
+      display: none !important;
+    }
+    #finish {
+      inset: 39% 0 auto;
+      text-align: center;
+      font-weight: 900;
+      font-size: 2em;
+      text-shadow: 0 2px 6px #081124;
+    }
+    @media (pointer: coarse), (max-width: 660px) {
+      footer {
+        display: none;
+      }
+      nav {
+        display: flex !important;
+        inset: auto 3% 4%;
+        gap: 8px;
+      }
+      nav button {
+        padding: 14px;
+      }
+      nav button:nth-child(3) {
+        margin-left: auto;
+      }
+    }
+  </style>
+  <body>
+    <main></main>
+    <header><b></b><output></output></header>
+    <aside>
+      <button id="switch"></button> <button id="settings" aria-label="Graphics settings">☰</button>
+      <section hidden><select aria-label="Quality"></select></section>
+    </aside>
+    <footer></footer>
+    <nav></nav>
+    <div id="finish"></div>
+    <div id="boot" role="status" style="position:fixed;inset:0;z-index:3;display:grid;place-items:center;background:linear-gradient(#030b1759,#030b17c9),url(./cover.jpg) center/cover;text-align:center">
+      <div>
+        <b>NIGHT RUN <i>/ 09</i></b>
+        <p id="message">Loading the city…</p>
+        <a id="pv" hidden style="color:#a5fff5" href="https://github.com/battle-doll/game-graphics-director/releases/tag/night-run-09-pv">Watch the 16-second video</a>
+        <noscript>Enable JavaScript to play.</noscript>
+      </div>
+    </div>
+    <script>
+      const bootScreen = document.getElementById('boot');
+      function showFallback() {
+        document.getElementById('message').textContent =
+          'Unable to load the game. Check your connection and enable WebGL 2, then reload.';
+        document.getElementById('pv').hidden = false;
+      }
+      window.addEventListener('error', showFallback, { once: true });
+      window.addEventListener('unhandledrejection', showFallback, { once: true });
+      // The first HUD update follows texture loading and initialization of the scene.
+      const ready = new MutationObserver(() => {
+        ready.disconnect();
+        bootScreen.remove();
+        window.removeEventListener('error', showFallback);
+        window.removeEventListener('unhandledrejection', showFallback);
+      });
+      ready.observe(document.querySelector('output'), { childList: true });
+      // Use relative texture URLs without requesting a developer's local preset.
+      window.STORM_ASSETS = {};
+    </script>
+    <script src="./main.js" onerror="showFallback()"></script>
+  </body>
+</html>
