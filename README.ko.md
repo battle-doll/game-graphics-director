@@ -4,13 +4,13 @@
 
 **게임의 그래픽을 개선하면서 프레임 비용까지 확인하는 독립형 에이전트 스킬입니다.** 같은 장면을 재생해 전후를 비교하고, 조작이 달라지거나 프레임 예산을 초과하는 변경은 걸러냅니다. 로컬에서 실행하며 유료 서비스나 API 키가 필요하지 않습니다.
 
-[설치](#설치) · [데모 실행](#데모-실행) · [벤치마크](docs/benchmarks.ko.md) · [MIT](LICENSE)
+[설치](#설치) · [조작법·로컬 실행](#데모-실행) · [벤치마크](docs/benchmarks.ko.md) · [MIT](LICENSE)
 
-**Night Run / 09** · [▶ 16초 PV 보기](https://github.com/user-attachments/assets/3ef450d5-372e-4438-9d49-63d08c4abfd9) · [MP4 다운로드 · 18.9 MB](https://github.com/battle-doll/game-graphics-director/releases/download/night-run-09-pv/Night-Run-PV-16s.mp4)
+[**🎮 Night Run / 09 바로 플레이**](https://battle-doll.github.io/game-graphics-director/) · [▶ 16초 PV 보기](https://github.com/user-attachments/assets/3ef450d5-372e-4438-9d49-63d08c4abfd9) · [MP4 다운로드 · 18.9 MB](https://github.com/battle-doll/game-graphics-director/releases/download/night-run-09-pv/Night-Run-PV-16s.mp4)
 
 https://github.com/user-attachments/assets/3ef450d5-372e-4438-9d49-63d08c4abfd9
 
-게임 리플레이에 효과음을 별도로 믹싱한 720p·60 fps 영상입니다. 직접 운전하려면 아래 데모를 실행하세요.
+게임 리플레이에 효과음을 별도로 믹싱한 720p·60 fps 영상입니다.
 
 <details>
 <summary>엔진 화면 보기 · 이미지를 누르면 영상으로 이동합니다</summary>
@@ -48,6 +48,10 @@ node scripts/node_modules/playwright/cli.js install chromium
 
 ## 데모 실행
 
+[**브라우저에서 바로 플레이**](https://battle-doll.github.io/game-graphics-director/) · 설치나 로그인 없이 WebGL2 브라우저에서 실행할 수 있습니다. PC에서는 방향키 또는 WASD로 운전하고 **Space**를 길게 누르면 부스트가 작동합니다. 터치 화면에서는 **Gas**, **Boost**, 좌우 버튼을 사용하고 완주 후 **Restart**를 누르세요.
+
+### 내 PC에서 실행하기
+
 **복제한 저장소 최상위 폴더**에서 실행합니다.
 
 ~~~sh
@@ -58,7 +62,7 @@ npm start
 
 아래 링크는 내 PC에서 서버를 켠 뒤에만 열립니다. WebGL2 브라우저에서 [Night Run / 09](http://127.0.0.1:4173/storm-demo/)를 열고 방향키 또는 WASD로 운전하세요. **Space를 3.1초 이상** 누르면 후면 윙이 양쪽으로 펼쳐지고 두 터빈이 회전하며 붉은 점화가 푸른 추진으로 바뀝니다. 첫 입력 후 엔진음이 시작됩니다. **B**는 기본/개선 비교, **☰**는 효과·품질 설정, **P**는 일시 정지, **R**은 재시작입니다.
 
-서버 없이 실행하려면 `node tools/offline.mjs`로 만든 `dist/Night-Run-09.html`을 여세요. 다른 사람에게는 로컬 주소 대신 HTML 파일 자체를 보내세요.
+오프라인에서 실행하려면 `node tools/offline.mjs`로 만든 `dist/Night-Run-09.html`을 여세요. 다른 사람에게는 로컬 주소 대신 [공개 게임 링크](https://battle-doll.github.io/game-graphics-director/)나 HTML 파일 자체를 보내세요.
 
 ![후면 윙과 터빈이 펼쳐지고 붉은 점화가 푸른 부스트로 바뀌는 과정](docs/media/deployment.jpg)
 

@@ -4,13 +4,13 @@
 
 **Improve game visuals without guessing what they cost.** This standalone Agent Skill helps a coding agent audit a game, compare rendering changes on the same replay and reject changes that affect gameplay or exceed the frame budget. It runs locally, without a paid service or API key.
 
-[Install](#install) · [Play the demos](#play-the-demos) · [Benchmarks](docs/benchmarks.md) · [MIT](LICENSE)
+[Install](#install) · [Controls & local demos](#play-the-demos) · [Benchmarks](docs/benchmarks.md) · [MIT](LICENSE)
 
-**Night Run / 09** · [▶ Watch the 16s PV](https://github.com/user-attachments/assets/3ef450d5-372e-4438-9d49-63d08c4abfd9) · [Download MP4 · 18.9 MB](https://github.com/battle-doll/game-graphics-director/releases/download/night-run-09-pv/Night-Run-PV-16s.mp4)
+[**🎮 Play Night Run / 09**](https://battle-doll.github.io/game-graphics-director/) · [▶ Watch the 16s PV](https://github.com/user-attachments/assets/3ef450d5-372e-4438-9d49-63d08c4abfd9) · [Download MP4 · 18.9 MB](https://github.com/battle-doll/game-graphics-director/releases/download/night-run-09-pv/Night-Run-PV-16s.mp4)
 
 https://github.com/user-attachments/assets/3ef450d5-372e-4438-9d49-63d08c4abfd9
 
-In-engine replay · 720p at 60 fps · Custom sound effects. To drive, run the local demo below.
+In-engine replay · 720p at 60 fps · Custom sound effects.
 
 <details>
 <summary>In-engine still · Select the image to open the video</summary>
@@ -48,6 +48,10 @@ node scripts/node_modules/playwright/cli.js install chromium
 
 ## Play the demos
 
+[**Play in your browser**](https://battle-doll.github.io/game-graphics-director/) — No installation or sign-in. Use a WebGL2 browser. Drive with the arrow keys or WASD and hold **Space** to boost. On touchscreens use **Gas**, **Boost** and the arrow buttons. Tap **Restart** after the finish.
+
+### Run locally
+
 In the **cloned repository root**:
 
 ~~~sh
@@ -58,7 +62,7 @@ npm start
 
 The links below point to your local server. Open [Night Run / 09](http://127.0.0.1:4173/storm-demo/) in a WebGL2 browser. Steer with the arrow keys or WASD. Hold **Space for at least 3.1 seconds** to deploy the split wing, spin up the turbines and progress from red ignition to blue thrust. Audio starts after input. **B** toggles the baseline, **☰** changes effects and quality, **P** pauses and **R** resets.
 
-For a standalone file, run `node tools/offline.mjs` and open `dist/Night-Run-09.html`. Share the file itself, not your local URL.
+For an offline copy, run `node tools/offline.mjs` and open `dist/Night-Run-09.html`. To share, send the [public game link](https://battle-doll.github.io/game-graphics-director/) or the HTML file, not a localhost address.
 
 ![Split wing and twin turbines, red ignition and blue thrust](docs/media/deployment.jpg)
 

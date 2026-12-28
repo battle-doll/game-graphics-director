@@ -4,13 +4,13 @@
 
 **ゲームの見た目を改善しながら、描画負荷を実測できるスタンドアロンのエージェントスキルです。** 同じリプレイで変更前後を比較し、操作感を変えたりフレーム予算を超えたりする案を除外します。ローカルで動作し、有料サービスや API キーは不要です。
 
-[インストール](#インストール) · [デモを遊ぶ](#デモを遊ぶ) · [ベンチマーク](docs/benchmarks.ja.md) · [MIT](LICENSE)
+[インストール](#インストール) · [操作とローカル実行](#デモを遊ぶ) · [ベンチマーク](docs/benchmarks.ja.md) · [MIT](LICENSE)
 
-**Night Run / 09** · [▶ 16 秒の PV を見る](https://github.com/user-attachments/assets/3ef450d5-372e-4438-9d49-63d08c4abfd9) · [MP4 をダウンロード · 18.9 MB](https://github.com/battle-doll/game-graphics-director/releases/download/night-run-09-pv/Night-Run-PV-16s.mp4)
+[**🎮 Night Run / 09 を今すぐプレイ**](https://battle-doll.github.io/game-graphics-director/) · [▶ 16 秒の PV を見る](https://github.com/user-attachments/assets/3ef450d5-372e-4438-9d49-63d08c4abfd9) · [MP4 をダウンロード · 18.9 MB](https://github.com/battle-doll/game-graphics-director/releases/download/night-run-09-pv/Night-Run-PV-16s.mp4)
 
 https://github.com/user-attachments/assets/3ef450d5-372e-4438-9d49-63d08c4abfd9
 
-ゲーム内のリプレイに効果音をミックスした 720p・60 fps の映像です。運転するには下のデモを起動してください。
+ゲーム内のリプレイに効果音をミックスした 720p・60 fps の映像です。
 
 <details>
 <summary>ゲーム内の静止画を見る · 画像を選ぶと映像が開きます</summary>
@@ -48,6 +48,10 @@ node scripts/node_modules/playwright/cli.js install chromium
 
 ## デモを遊ぶ
 
+[**ブラウザーで今すぐプレイ**](https://battle-doll.github.io/game-graphics-director/) · WebGL2 対応ブラウザーならインストールもログインも不要です。矢印キーまたは WASD で運転し、**Space** を長押ししてブーストします。タッチ画面では **Gas**、**Boost**、左右ボタンを使い、ゴール後は **Restart** で再スタートします。
+
+### ローカルで実行する
+
 **クローンしたリポジトリのルート**で実行します。
 
 ~~~sh
@@ -58,7 +62,7 @@ npm start
 
 以下のリンクはローカルサーバーの起動後に開けます。WebGL2 対応ブラウザーで [Night Run / 09](http://127.0.0.1:4173/storm-demo/) を開き、矢印キーまたは WASD で運転します。**Space を 3.1 秒以上**押し続けると、リアウイングが左右に展開して二つのタービンが回転し、赤い点火から青いブーストに移ります。音は最初の操作で鳴り始めます。**B** は標準と改善後の切り替え、**☰** は効果と画質の設定、**P** は一時停止、**R** はリセットです。
 
-サーバーなしで遊ぶには `node tools/offline.mjs` を実行し、`dist/Night-Run-09.html` を開きます。共有する場合はローカルの URL ではなく HTML ファイルを渡してください。
+オフラインで遊ぶには `node tools/offline.mjs` を実行し、`dist/Night-Run-09.html` を開きます。共有するときはローカルの URL ではなく、[公開ゲームへのリンク](https://battle-doll.github.io/game-graphics-director/)か HTML ファイルを渡してください。
 
 ![ウイングの展開とタービンの回転、赤い点火から青いブーストへの移行](docs/media/deployment.jpg)
 

@@ -162,6 +162,7 @@
   "tools/install.mjs",
   "tools/look.mjs",
   "tools/offline.mjs",
+  "tools/pages.mjs",
   "tools/proof.mjs",
   "tools/release-files.json",
   "tools/release.mjs",

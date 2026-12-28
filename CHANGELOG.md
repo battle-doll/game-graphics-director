@@ -7,7 +7,8 @@
 ## Unreleased
 
 - The README, guides, contributing instructions and changelog are now available in English, Korean, Japanese, Simplified Chinese and Russian. Switch languages without leaving the topic.
-- The [demo instructions](README.md) link to the Night Run / 09 video. Skill invocation and game behavior are unchanged.
+- [Play Night Run / 09](https://battle-doll.github.io/game-graphics-director/) on GitHub Pages. The car now fits portrait screens and the finish screen includes a touch-friendly restart button.
+- The [README](README.md) now includes the 16-second Night Run / 09 video and a separate MP4 download.
 
 ## 0.1.0
 

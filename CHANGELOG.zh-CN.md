@@ -7,7 +7,8 @@
 ## 尚未发布
 
 - README、使用指南、贡献指南和更新日志现提供英语、韩语、日语、简体中文和俄语版本。切换语言后仍停留在同一主题。
-- [演示说明](README.zh-CN.md)中新增 Night Run / 09 视频链接。技能调用方式和游戏行为均未改变。
+- 现在可以在 GitHub Pages 上[试玩 Night Run / 09](https://battle-doll.github.io/game-graphics-director/)。竖屏下可看到完整车辆，冲线后可用触屏按钮重新开始。
+- 现在可以在 [README](README.zh-CN.md) 中直接播放 Night Run / 09 的 16 秒视频，或下载 MP4 文件。
 
 ## 0.1.0
 

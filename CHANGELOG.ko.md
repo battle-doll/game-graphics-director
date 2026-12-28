@@ -7,7 +7,8 @@
 ## 다음 릴리스
 
 - README, 사용 가이드, 기여 방법과 변경 이력을 영어·한국어·일본어·중국어 간체·러시아어로 제공합니다. 같은 주제에서 언어를 바꿀 수 있습니다.
-- [데모 안내](README.ko.md)에 Night Run / 09 영상 링크를 추가했습니다. 스킬 호출 방식과 게임 동작은 바뀌지 않았습니다.
+- [Night Run / 09 바로 플레이](https://battle-doll.github.io/game-graphics-director/)를 GitHub Pages에 추가했습니다. 세로 화면에 차량 전체가 보이도록 조정하고 완주 화면에 터치용 재시작 버튼을 넣었습니다.
+- [README](README.ko.md)에서 Night Run / 09의 16초 영상을 바로 재생하거나 MP4로 다운로드할 수 있습니다.
 
 ## 0.1.0
 

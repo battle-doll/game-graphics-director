@@ -4,13 +4,13 @@
 
 **一款独立的智能体技能，在改善游戏画面的同时实测渲染开销。** 它让编程智能体用同一段回放对比修改前后的画面，排除影响玩法或超出每帧时间预算的方案。所有分析均在本地运行，无需付费服务或 API 密钥。
 
-[安装](#安装) · [试玩演示](#试玩演示) · [基准测试](docs/benchmarks.zh-CN.md) · [MIT](LICENSE)
+[安装](#安装) · [操作与本地运行](#试玩演示) · [基准测试](docs/benchmarks.zh-CN.md) · [MIT](LICENSE)
 
-**Night Run / 09** · [▶ 观看 16 秒 PV](https://github.com/user-attachments/assets/3ef450d5-372e-4438-9d49-63d08c4abfd9) · [下载 MP4 · 18.9 MB](https://github.com/battle-doll/game-graphics-director/releases/download/night-run-09-pv/Night-Run-PV-16s.mp4)
+[**🎮 立即试玩 Night Run / 09**](https://battle-doll.github.io/game-graphics-director/) · [▶ 观看 16 秒 PV](https://github.com/user-attachments/assets/3ef450d5-372e-4438-9d49-63d08c4abfd9) · [下载 MP4 · 18.9 MB](https://github.com/battle-doll/game-graphics-director/releases/download/night-run-09-pv/Night-Run-PV-16s.mp4)
 
 https://github.com/user-attachments/assets/3ef450d5-372e-4438-9d49-63d08c4abfd9
 
-这是用游戏回放和单独混制的音效制作的 720p、60 fps 视频。想亲自驾驶，请运行下方的演示。
+这是用游戏回放和单独混制的音效制作的 720p、60 fps 视频。
 
 <details>
 <summary>展开引擎截图 · 点击图片可打开视频</summary>
@@ -48,6 +48,10 @@ node scripts/node_modules/playwright/cli.js install chromium
 
 ## 试玩演示
 
+[**在浏览器中立即试玩**](https://battle-doll.github.io/game-graphics-director/) · 无需安装或登录，使用支持 WebGL2 的浏览器即可。用方向键或 WASD 驾驶，长按**空格键**加速。触屏设备使用 **Gas**、**Boost** 和左右按钮，冲线后点 **Restart** 重新开始。
+
+### 在本机运行
+
 在**克隆下来的仓库根目录**中执行：
 
 ~~~sh
@@ -58,7 +62,7 @@ npm start
 
 以下链接指向本机服务器，启动后才能打开。在支持 WebGL2 的浏览器中打开 [Night Run / 09](http://127.0.0.1:4173/storm-demo/)，用方向键或 WASD 驾驶。**按住空格键至少 3.1 秒**，尾翼向两侧展开，双涡轮开始旋转，红色点火逐渐切换成蓝色加力。首次操作后开始播放音效。**B** 切换原版和增强版，**☰** 调整效果与画质，**P** 暂停，**R** 重置。
 
-如需离线运行，请执行 `node tools/offline.mjs`，再打开 `dist/Night-Run-09.html`。分享时请发送 HTML 文件本身，而非本机地址。
+如需离线运行，请执行 `node tools/offline.mjs`，再打开 `dist/Night-Run-09.html`。分享时请发送[公开试玩链接](https://battle-doll.github.io/game-graphics-director/)或 HTML 文件本身，而非本机地址。
 
 ![尾翼展开、双涡轮旋转，火焰由红转蓝](docs/media/deployment.jpg)
 

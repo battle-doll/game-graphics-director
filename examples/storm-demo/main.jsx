@@ -34,9 +34,29 @@ button,select,footer,section{border-radius:3px;background:#03111cbd}
 footer{background:#03111cce;font-size:12px;letter-spacing:.06em}
 nav button{background:#080f1ec9}
 #finish{font-style:italic}
+#finish button{display:block;margin:14px auto 0;min-height:46px;padding:10px 22px}
+@media (pointer:coarse), (max-width:660px){
+  header,aside{top:max(4%,env(safe-area-inset-top))}
+  header{left:max(3%,env(safe-area-inset-left));max-width:calc(100% - 156px)}
+  aside{right:max(3%,env(safe-area-inset-right))}
+  nav{left:max(3%,env(safe-area-inset-left));right:max(3%,env(safe-area-inset-right));bottom:max(4%,env(safe-area-inset-bottom))}
+  nav button{min-width:44px;min-height:46px;touch-action:none}
+}
+@media (max-width:480px){
+  header{padding-left:8px;max-width:calc(100% - 136px)}
+  output{font-size:11px;letter-spacing:0;line-height:1.35}
+  aside>button{padding:9px 7px;font-size:12px}
+  nav{gap:5px}
+  nav button{padding:12px 9px}
+  #finish{font-size:1.4em}
+}
 `;
 document.head.append(screen);
-el('#finish').textContent = 'NIGHT RUN   /   09';
+const finish = el('#finish');
+finish.textContent = 'NIGHT RUN   /   09';
+const restart = document.createElement('button');
+restart.textContent = '↻  Restart';
+restart.onclick = () => window.__GGD.seek(0);
 const scene = new T.Scene(),
   cam = new T.PerspectiveCamera(55, 16 / 9, 0.065, 308);
 const sky = new T.Color(0x314f70),
@@ -117,6 +137,8 @@ function camera(s) {
   cam.rotateZ(roll);
   cam.fov = fov;
   cam.aspect = innerWidth / innerHeight;
+  // Keep the full car in view on portrait screens without changing landscape or PV framing.
+  cam.zoom = pv ? 1 : Math.min(1, cam.aspect / 0.78);
   cam.updateProjectionMatrix();
 }
 function replay(i) {
@@ -203,8 +225,11 @@ async function boot() {
         ' ' +
         Math.ceil((s.charge * 100) / capacity) +
         '%';
-      el('#finish').textContent = m >= 900 ? 'FINISH  /  ' + (s.tick / 60).toFixed(2) + ' s  ·  R' : '';
-    } else el('#finish').textContent = '';
+      if (m >= 900) {
+        if (!finish.contains(restart))
+          finish.replaceChildren('FINISH  /  ' + (s.tick / 60).toFixed(2) + ' s', restart);
+      } else if (finish.hasChildNodes()) finish.replaceChildren();
+    } else finish.textContent = '';
     sound(s);
     film(s, q, e, pv);
   }

@@ -146,6 +146,14 @@ for (const name of [...games.slice(0, 2), 'storm-demo'])
     assert.deepEqual(result.cycles.at(-1), result.cycles.at(-3));
     if (racing) assert.equal(result.end.state.m, name === 'storm-demo' ? 900 : 800);
     else assert.ok(result.again.state.score > 0);
+    if (name === 'storm-demo') {
+      await p.locator('#settings').click();
+      await p.setViewportSize({ width: 390, height: 844 });
+      await p.evaluate(() => window.__GGD.seek(3600));
+      await p.getByRole('button', { name: /Restart/ }).click();
+      assert.equal(await p.evaluate(() => window.__GGD.snapshot().state.m), 0);
+      assert.equal(await p.locator('#finish').innerText(), '');
+    }
     await p.close();
   });
 test('actual forced slowdown rejected and lighter fallback tested', async () => {
