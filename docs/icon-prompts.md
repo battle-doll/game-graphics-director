@@ -1,5 +1,9 @@
 # Icon provenance
 
+[English](icon-prompts.md) | [한국어](icon-prompts.ko.md) | [日本語](icon-prompts.ja.md) | [简体中文](icon-prompts.zh-CN.md) | [Русский](icon-prompts.ru.md)
+
+[← Overview](../README.md)
+
 Built-in image_gen, original mascot interpretation of a user-supplied style reference. The reference is not redistributed. Inspect provenance and brand rights before listing.
 
 ## Style pass

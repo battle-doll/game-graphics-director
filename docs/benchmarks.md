@@ -1,5 +1,9 @@
 # Benchmarks · 0.1.0
 
+[English](benchmarks.md) | [한국어](benchmarks.ko.md) | [日本語](benchmarks.ja.md) | [简体中文](benchmarks.zh-CN.md) | [Русский](benchmarks.ru.md)
+
+[← Overview](../README.md)
+
 **Live play.** In a separate offline Night Run smoke test with a 1600 × 900 drawing buffer, observing distinct game updates on display callbacks during throttle, mechanical deployment and boost yielded 360 updates over 6.006 seconds (**59.94 updates/s**; P95 18.3 ms). The live game targets 60 Hz. This is not a monitor scanout measurement.
 
 **Controlled comparison.** Windows x64, RTX 3070, ANGLE D3D11, Chromium 161.0.8219.4, hardware WebGL, 960 × 540 viewport, DPR 1. 45 warm-up frames, then 240 intervals per sample, one render per requestAnimationFrame. The test loop bypasses the live 60 Hz cap. A roughly 165 Hz ceiling hides rendering costs. These short measurements are not promises for other devices.
@@ -27,4 +31,4 @@ The [rubric](../skills/game-graphics-director/assets/templates/rubric.json) gave
 
 50 local tests on the release build cover route examples (2 explicit, 12 positive, 12 negative), engine detection, six browser replays, playable controls, deployment and retraction, mode gates, repeated settings, deliberate slowdown, state drift and rollback. Codex CLI 0.145.0 found the installed skill and included its instructions in a local explicit request. A loopback fixture ended it before inference. Implicit selection by a live model, physical phones, secondary engine runtimes, remote CI and extended soak tests are not measured here.
 
-Reproduce the comparison with npm run proof -- .runs/new-benchmark from the repository root. Re-run review on the new evidence: ratings cannot be transferred between runs.
+Reproduce the comparison with `npm run proof -- .runs/new-benchmark` from the repository root. Re-run review on the new evidence: ratings cannot be transferred between runs.

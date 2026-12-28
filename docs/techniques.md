@@ -1,5 +1,9 @@
 # Technique coverage
 
+[English](techniques.md) | [한국어](techniques.ko.md) | [日本語](techniques.ja.md) | [简体中文](techniques.zh-CN.md) | [Русский](techniques.ru.md)
+
+[← Overview](../README.md)
+
 These are decision cards and integration sketches, **not** a list of built-in effects. See the [engine matrix](supported-engines.md) for actual tested switches. Search an exact name with `npm run ggd -- technique --name "GTAO"`. Examples are snippets or pseudocode, not standalone programs. Every cost is a qualitative implementation hypothesis, never a measured FPS cost.
 
 ## [surfaces](../skills/game-graphics-director/references/rendering/surfaces.json)

@@ -56,7 +56,9 @@ for (const f of files) {
     if (f.endsWith('.md'))
       for (const m of text.matchAll(/\]\(([^)\s]+)\)/g)) {
         if (/^(?:https?:|#)/.test(m[1])) continue;
-        const target = path.posix.normalize(path.posix.join(path.posix.dirname(f), m[1].split('#')[0]));
+        const target = path.posix.normalize(
+          path.posix.join(path.posix.dirname(f), m[1].split('#')[0]),
+        );
         assert.ok(
           files.includes(target) || files.some((p) => p.startsWith(target + '/')),
           f + ' → ' + target,
@@ -76,6 +78,59 @@ for (const f of files) {
     skill[name + '/' + (f === 'LICENSE' ? f : f.slice(root.length))] = raw;
   sources[name + '-' + ver + '/' + f] = raw;
 }
+
+// GitHub documentation is localized; the installed agent instructions are not duplicated.
+const languages = {
+  '.md': 'English',
+  '.ko.md': '한국어',
+  '.ja.md': '日本語',
+  '.zh-CN.md': '简体中文',
+  '.ru.md': 'Русский',
+};
+const suffixes = Object.keys(languages);
+function topicOf(file) {
+  const suffix = suffixes.slice(1).find((s) => file.endsWith(s)) ?? '.md';
+  return file.slice(0, -suffix.length);
+}
+const pages = files.filter((f) => f.endsWith('.md') && !f.startsWith(root));
+const topics = new Set(pages.map(topicOf));
+const examples = (text) => text.match(/^~~~(?:sh|js)\r?\n[\s\S]*?^~~~$/gm) ?? [];
+const videos = (text) =>
+  text.match(/^https:\/\/github\.com\/user-attachments\/assets\/\S+$/gm) ?? [];
+for (const topic of topics) {
+  const base = path.posix.basename(topic);
+  const switcher = suffixes.map((s) => `[${languages[s]}](${base}${s})`).join(' | ');
+  const original = read(topic + '.md');
+  for (const suffix of suffixes) {
+    const file = topic + suffix;
+    assert.ok(pages.includes(file), 'Missing translation: ' + file);
+    const text = read(file);
+    assert.ok(text.split(/\r?\n/).includes(switcher), 'Language navigation: ' + file);
+    assert.deepEqual(examples(text), examples(original), 'Command mismatch: ' + file);
+    assert.deepEqual(videos(text), videos(original), 'Video mismatch: ' + file);
+    for (const [, link] of text
+      .replace(switcher, '')
+      .matchAll(/\]\(([^)#\s]+\.md)(?:#[^)]*)?\)/g)) {
+      const dest = path.posix.join(path.posix.dirname(file), link);
+      if (pages.includes(dest)) {
+        assert.equal(dest, topicOf(dest) + suffix, file + ' → ' + link);
+      }
+    }
+  }
+}
+const measurements = json('docs/measurements.json').inputs;
+const metrics = ['fps', 'low1', 'p95', 'cpuMs', 'gpuMs', 'drawCalls'];
+const format = (value) => (value == null ? '—' : value.toFixed(2));
+for (const suffix of suffixes) {
+  const file = 'docs/benchmarks' + suffix;
+  const table = read(file);
+  for (const { scene, baseline, trial } of measurements) {
+    const cells = metrics.map((key) => format(baseline[key]) + ' → ' + format(trial[key]));
+    assert.ok(table.includes('|' + [scene, ...cells].join('|') + '|'), file + ': ' + scene);
+  }
+}
+console.log('PASS: ' + topics.size + ' documentation topics × ' + suffixes.length + ' languages');
+
 const top = read(root + 'SKILL.md').match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
 assert.ok(top);
 const front = parse(top[1]);
@@ -104,6 +159,7 @@ assert.equal(modes.length, 8);
 const ref = root + 'references/',
   render = ref + 'rendering/',
   index = json(render + 'index.json');
+const catalogs = suffixes.map((s) => read('docs/techniques' + s));
 let cards = 0;
 for (const topic of new Set(Object.values(index))) {
   for (const c of json(render + topic + '.json')) {
@@ -114,7 +170,7 @@ for (const topic of new Set(Object.values(index))) {
       assert.ok(c[k]?.length, c.name + ': ' + k);
     for (const k of ['cpu', 'gpu', 'memory', 'rationale']) assert.ok(c.cost[k], c.name + ': ' + k);
     assert.match(c.source, /^https:\/\//);
-    assert.ok(read('docs/techniques.md').includes(c.name), c.name);
+    for (const catalog of catalogs) assert.ok(catalog.includes(c.name), c.name);
     cards++;
   }
 }

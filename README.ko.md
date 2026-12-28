@@ -1,14 +1,27 @@
 # Game Graphics Director
 
-[English](README.md) · [벤치마크](docs/benchmarks.md) · [엔진별 지원](docs/supported-engines.md) · [MIT](LICENSE)
+[English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Русский](README.ru.md)
 
-게임 화면을 분석하고 그래픽 변경 전후를 같은 장면에서 비교하는 **독립형 에이전트 스킬**입니다. 게임 규칙과 조작은 유지하면서, 프레임 예산을 넘기거나 근거가 부족한 변경을 걸러냅니다. 별도 플러그인 등록, 유료 서비스, API 키가 필요하지 않습니다.
+**게임의 그래픽을 개선하면서 프레임 비용까지 확인하는 독립형 에이전트 스킬입니다.** 같은 장면을 재생해 전후를 비교하고, 조작이 달라지거나 프레임 예산을 초과하는 변경은 걸러냅니다. 로컬에서 실행하며 유료 서비스나 API 키가 필요하지 않습니다.
 
-![비 오는 도심 주행 데모의 게임 엔진 화면](docs/media/night-run.jpg)
+[설치](#설치) · [데모 실행](#데모-실행) · [벤치마크](docs/benchmarks.ko.md) · [MIT](LICENSE)
+
+**Night Run / 09** · [▶ 16초 PV 보기](https://github.com/user-attachments/assets/3ef450d5-372e-4438-9d49-63d08c4abfd9) · [MP4 다운로드 · 18.9 MB](https://github.com/battle-doll/game-graphics-director/releases/download/night-run-09-pv/Night-Run-PV-16s.mp4)
+
+https://github.com/user-attachments/assets/3ef450d5-372e-4438-9d49-63d08c4abfd9
+
+게임 리플레이에 효과음을 별도로 믹싱한 720p·60 fps 영상입니다. 직접 운전하려면 아래 데모를 실행하세요.
+
+<details>
+<summary>엔진 화면 보기 · 이미지를 누르면 영상으로 이동합니다</summary>
+
+[![비에 젖은 도심 고속도로를 달리는 Night Run / 09의 엔진 화면](docs/media/night-run.jpg)](https://github.com/battle-doll/game-graphics-director/releases/tag/night-run-09-pv)
+
+</details>
 
 ## 설치
 
-Node.js 22.12 이상 또는 24 환경에서 아래 명령을 실행합니다.
+Node.js 22.12 이상 또는 24 환경에서 실행합니다.
 
 ~~~sh
 git clone https://github.com/battle-doll/game-graphics-director.git
@@ -16,19 +29,26 @@ cd game-graphics-director
 node tools/install.mjs
 ~~~
 
-홈 디렉터리의 `.agents/skills/game-graphics-director`에 설치합니다. 특정 게임에서만 사용하려면 마지막 명령 대신 `node tools/install.mjs ../my-game`처럼 이미 있는 프로젝트 폴더를 지정하세요. 기존 설치본은 덮어쓰지 않습니다. 게임 작업 폴더에서 새 Codex 세션을 연 다음 호출합니다.
+홈 디렉터리의 `.agents/skills/game-graphics-director`에 스킬과 라이선스를 설치합니다. 특정 게임에서만 쓰려면 마지막 명령 대신 `node tools/install.mjs ../my-game`처럼 기존 프로젝트 폴더를 지정하세요. 한 곳에만 설치하며, 기존 설치본은 덮어쓰지 않습니다. [스킬 폴더](skills/game-graphics-director)와 [LICENSE](LICENSE)를 직접 복사해도 됩니다. 삭제할 때는 직접 수정한 내용을 보관한 뒤 설치된 스킬 폴더만 제거하세요.
+
+게임 프로젝트에서 새 세션을 열고 다음 요청 중 하나를 입력하세요.
 
 ~~~text
-$game-graphics-director 게임 그래픽을 진단하고 60 FPS 안에서 개선할 순서를 알려줘.
-조작과 충돌은 그대로 두고, 젖은 노면과 차체 반사를 비교해줘.
-모바일에서도 부드럽게 동작하도록 렌더링 비용을 검토해줘.
+$game-graphics-director 조작과 충돌은 그대로 두고 60 FPS를 목표로 그래픽을 진단해 줘.
+$game-graphics-director 다음 코너가 잘 보이게 조명과 젖은 노면, 차체 반사를 개선해 줘.
+$game-graphics-director 모바일 렌더링 비용을 줄이고 실제로 측정한 값을 보여 줘.
 ~~~
 
-명시 호출을 권장합니다. 자연어 자동 선택은 호스트와 모델에 따라 달라집니다. 정적 분석에는 Node만 필요합니다. 독립 설치본에서 브라우저 검증까지 하려면 **설치된 스킬 폴더** 안에서 `npm ci --ignore-scripts --prefix scripts`와 `node scripts/node_modules/playwright/cli.js install chromium`을 실행합니다. 삭제 시 직접 수정한 사항을 보관한 뒤 해당 스킬 폴더만 제거합니다.
+이름을 명시해 호출하는 방법이 가장 확실합니다. 자동 선택은 호스트가 결정합니다. 로컬 호출 테스트는 영어·한국어 문구만 검사하며 실제 모델의 선택을 검증하지 않습니다. 정적 분석에는 Node만 필요합니다. 브라우저 비교까지 하려면 **설치된 스킬 폴더**에서 Playwright, Chromium, pngjs를 설치하세요.
+
+~~~sh
+npm ci --ignore-scripts --prefix scripts
+node scripts/node_modules/playwright/cli.js install chromium
+~~~
 
 ## 데모 실행
 
-복제한 저장소 최상위에서 실행합니다.
+**복제한 저장소 최상위 폴더**에서 실행합니다.
 
 ~~~sh
 npm ci
@@ -36,19 +56,25 @@ npx playwright install chromium
 npm start
 ~~~
 
-[도심 레이싱](http://127.0.0.1:4173/storm-demo/)은 방향키 또는 WASD로 운전하고 **Space를 3.1초 이상** 누르면 후면 윙이 분리되고 터빈이 회전합니다. 붉은 점화가 푸른 추진으로 바뀌면서 가속합니다. 입력 후 엔진음이 시작됩니다. B는 기본/개선 비교, ☰는 개별 효과와 품질 설정, P는 일시 정지, R은 재시작입니다. `node tools/offline.mjs`로 생성한 `dist/Night-Run-09.html`은 WebGL2 브라우저에서 서버 없이 실행할 수 있습니다.
+아래 링크는 내 PC에서 서버를 켠 뒤에만 열립니다. WebGL2 브라우저에서 [Night Run / 09](http://127.0.0.1:4173/storm-demo/)를 열고 방향키 또는 WASD로 운전하세요. **Space를 3.1초 이상** 누르면 후면 윙이 양쪽으로 펼쳐지고 두 터빈이 회전하며 붉은 점화가 푸른 추진으로 바뀝니다. 첫 입력 후 엔진음이 시작됩니다. **B**는 기본/개선 비교, **☰**는 효과·품질 설정, **P**는 일시 정지, **R**은 재시작입니다.
 
-![후면 날개 전개와 터빈 회전, 붉은 점화와 푸른 가속](docs/media/deployment.jpg)
+서버 없이 실행하려면 `node tools/offline.mjs`로 만든 `dist/Night-Run-09.html`을 여세요. 다른 사람에게는 로컬 주소 대신 HTML 파일 자체를 보내세요.
 
-[설원 회귀 테스트](http://127.0.0.1:4173/threejs-demo/)는 방향키로 운전합니다. [Phaser 액션](http://127.0.0.1:4173/phaser-demo/)은 좌우 이동, ↑ 점프, Space 공격입니다. 나머지 3개는 엔진 검증용 작은 장면입니다.
+![후면 윙과 터빈이 펼쳐지고 붉은 점화가 푸른 부스트로 바뀌는 과정](docs/media/deployment.jpg)
 
-**왼쪽 기본 / 오른쪽 개선.** 같은 입력과 카메라를 사용했습니다. [고속 비교](docs/media/boost.png) · [확대](docs/media/detail.png)
+|장면|조작 또는 용도|
+|---|---|
+|[Frost Sprint](http://127.0.0.1:4173/threejs-demo/)|방향키로 달리는 설원 회귀 테스트 코스|
+|[Phaser 액션](http://127.0.0.1:4173/phaser-demo/)|좌우 이동, ↑ 점프, Space 공격|
+|[R3F](http://127.0.0.1:4173/r3f/) · [WebGL2](http://127.0.0.1:4173/webgl2/) · [Canvas](http://127.0.0.1:4173/canvas/)|완성 게임이 아닌 렌더링 검증용 소형 장면|
 
-![같은 코너에서 조명, 젖은 노면, 차체 반사와 비를 비교](docs/media/comparison.png)
+**왼쪽은 기본, 오른쪽은 개선 화면입니다.** 조향·속도·카메라는 같고 노면 반사, 조명, 접촉 그림자, 원근감, 물보라와 렌즈 효과만 다릅니다. [부스트 비교](docs/media/boost.png) · [확대 보기](docs/media/detail.png)
 
-## 분석과 적용
+![같은 차량이 왼쪽 코너에 진입하는 순간의 두 그래픽 설정 비교](docs/media/comparison.png)
 
-서버를 켠 상태에서 별도 터미널로 실행합니다. 결과 폴더는 매번 새로 지정합니다.
+## 분석과 측정
+
+도구는 알 수 없는 게임을 임의로 실행하지 않습니다. 데모 서버를 켜 둔 채 저장소 최상위에서 두 번째 터미널을 여세요. 결과 폴더는 매번 새로 지정합니다.
 
 ~~~sh
 npm run ggd -- analyze --project examples/storm-demo
@@ -57,9 +83,21 @@ npm run ggd -- run --mode audit --project examples/storm-demo --out .runs/audit
 npm run ggd -- run --mode enhance --base --project examples/storm-demo --url http://127.0.0.1:4173/storm-demo/ --out .runs/night --frames 240 --warmup 45
 ~~~
 
-- `audit`은 소스 변경 없는 분석, `benchmark`는 비교, `enhance`는 개선, `cinematic`은 연출 우선입니다. `optimize`와 `mobile`은 비용 절감, `stylize`는 구현된 스타일 전환, `auto`는 예산 기반 선택입니다.
-- 결과 폴더의 report.html, report.md, report.json과 확대·연속 화면을 확인합니다. 사람 또는 에이전트의 시각 평가와 측정값은 별개입니다. 검토 전에는 기술 검사가 성공해도 품질 판정이 NOT TESTED입니다.
-- review-template.json을 별도 파일로 복사해 [평가 기준](skills/game-graphics-director/references/evaluation/review.md)대로 기록합니다. `npm run ggd -- review --out .runs/night --review ratings.json`으로 검토를 반영합니다. 승인된 후보만 `npm run ggd -- apply --project examples/storm-demo --out .runs/night`로 새 설정을 만듭니다. 같은 인자에서 apply를 rollback으로 바꾸면 해당 설정만 검증 후 제거합니다.
-- 일반 게임에서는 [재생 어댑터](skills/game-graphics-director/references/engines/execution.md)가 있어야 자동 대조와 시험 적용이 가능합니다. [86개 기법](docs/techniques.md)은 선택용 자료이며 86개 모두가 자동으로 적용되지는 않습니다. 모바일 화면 모의 실행은 실기기 검증이 아닙니다.
+결과 폴더의 `report.html`, `report.md` 또는 `report.json`을 엽니다. 기술 검사가 통과해도 실제 화면을 검토하기 전까지 시각 품질은 **NOT TESTED**입니다. [검토·적용·되돌리기](docs/review.ko.md)에 따라 평가하세요. CLI는 게임 코드를 덮어쓰지 않고 검증된 프리셋 하나만 새로 만듭니다.
 
-`npm test`는 통합 테스트, `npm run check`는 배포 전 검사, `npm run package`는 스킬 ZIP과 소스 ZIP을 만듭니다. [출처 및 라이선스](docs/assets.md) · [보안](docs/security.md) · [배포 방식](docs/publishing.md) · [측정 방법](docs/methodology.md)
+|모드|용도|
+|---|---|
+|`audit` · `benchmark`|변경을 적용하지 않고 분석하거나 같은 조건에서 비교|
+|`enhance` · `cinematic`|프레임 예산 안에서 화질 개선. cinematic은 Ultra부터 시작|
+|`optimize` · `mobile`|렌더링 비용 절감. 모바일 화면 모의 실행은 실기기 검증이 아님|
+|`stylize` · `auto`|게임이 지원하는 스타일 선택 또는 측정 예산에 따른 자동 선택|
+
+다른 게임에서는 먼저 소스를 분석하세요. 동일 조건에서 자동 비교하려면 신뢰할 수 있는 테스트 빌드에 [리플레이 어댑터](docs/integration.ko.md)를 연결합니다. [86개 기법 카드](docs/techniques.ko.md)는 선택을 돕는 자료이며 내장 효과가 86개라는 뜻은 아닙니다.
+
+## 검증과 확장
+
+- [벤치마크](docs/benchmarks.ko.md) · [지원 엔진](docs/supported-engines.ko.md) · [기타 엔진](docs/other-engines.ko.md) · [측정 방법](docs/methodology.ko.md)
+- [구조](docs/architecture.ko.md) · [에셋과 라이선스](docs/assets.ko.md) · [보안](docs/security.ko.md) · [배포](docs/publishing.ko.md)
+- [기여 방법](CONTRIBUTING.ko.md) · [변경 이력](CHANGELOG.ko.md) · [에이전트 실행 지침(영문)](skills/game-graphics-director/SKILL.md)
+
+`npm test`는 통합 테스트, `npm run check`는 배포 전 검사, `npm run proof -- .runs/proof`는 성능 측정, `npm run package`는 스킬·소스 ZIP 생성 명령입니다. 선택 사항인 `npm run discovery`는 설치된 Codex CLI와 임시 로컬 엔드포인트로 모델 추론 없이 스킬 검색을 확인합니다. 실행 파일 위치가 다르면 `GGD_CODEX_BIN`을 지정하세요.
