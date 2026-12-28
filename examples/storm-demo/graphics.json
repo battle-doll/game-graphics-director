@@ -1,0 +1,9 @@
+{
+  "genre": "Racing",
+  "dimension": "3D",
+  "artStyle": "cinematic night, rain on industrial expressway",
+  "camera": "chase",
+  "platform": "desktop",
+  "assetLicense": "Original model and route, generated facade, CC0 Poly Haven surfaces; see docs/assets.md",
+  "issues": ["flat scene", "plastic surface", "ground contact"]
+}

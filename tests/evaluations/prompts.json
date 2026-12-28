@@ -1,0 +1,34 @@
+{
+  "explicit": [
+    "$game-graphics-director audit",
+    "Use $game-graphics-director to benchmark a local build."
+  ],
+  "implicit": [
+    "게임 그래픽을 개선해줘",
+    "그래픽을 상용 게임 수준으로 개선해줘",
+    "현재 그래픽 품질을 평가해줘",
+    "프레임을 유지하면서 그래픽을 개선해줘",
+    "모바일에서도 부드럽게 동작하도록 개선해줘",
+    "애니메이션풍으로 퀄리티를 높여줘",
+    "Improve game graphics",
+    "Optimize rendering performance",
+    "Polish game visuals",
+    "Perform a graphics quality audit",
+    "Optimize draw calls in a Phaser scene",
+    "Three.js 렌더링 병목을 분석해줘"
+  ],
+  "none": [
+    "Improve my graphic design résumé",
+    "Optimize server-side rendering performance",
+    "Review graphics card prices",
+    "게임 로그인 오류를 분석해줘",
+    "Improve the jump collision logic",
+    "Polish this logo",
+    "엑셀 그래픽 차트를 개선해줘",
+    "문서 레이아웃을 평가해줘",
+    "그래픽 카드 교체 방법을 분석해줘",
+    "Benchmark my database",
+    "Review this game's monetization",
+    "Build a new inventory system"
+  ]
+}

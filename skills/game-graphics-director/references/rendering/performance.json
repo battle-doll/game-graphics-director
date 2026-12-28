@@ -1,0 +1,296 @@
+[
+  {
+    "name": "Level of Detail",
+    "mechanism": "Select mesh by projected size",
+    "benefit": "stable silhouettes under load",
+    "genres": "Open World, Racing",
+    "engines": "Three.js / R3F, WebGL2, Godot, Unity, Unreal; Phaser 3 for pooling, batching and scaling",
+    "apply": "distant complex props",
+    "avoid": "abrupt outline changes",
+    "cost": {
+      "cpu": "medium",
+      "gpu": "low",
+      "memory": "medium",
+      "rationale": "distance checks and alternate meshes"
+    },
+    "mobile": "suitable",
+    "interaction": "hysteresis between thresholds",
+    "example": "lod.addLevel(farMesh,60)",
+    "alternative": "hide tiny props",
+    "verify": "drive through threshold repeatedly",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/3d/mesh_lod.html"
+  },
+  {
+    "name": "GPU Instancing",
+    "mechanism": "Share geometry across transforms",
+    "benefit": "more scenery in budget",
+    "genres": "Strategy, Racing",
+    "engines": "Three.js / R3F, WebGL2, Godot, Unity, Unreal; Phaser 3 for pooling, batching and scaling",
+    "apply": "many repeated meshes",
+    "avoid": "unique shader permutations",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "medium",
+      "rationale": "one submission and instance buffer"
+    },
+    "mobile": "suitable",
+    "interaction": "chunk spatially for culling",
+    "example": "trees.setMatrixAt(i,matrix); trees.instanceMatrix.needsUpdate=true",
+    "alternative": "merge static meshes",
+    "verify": "compare draws and culling bounds",
+    "source": "https://threejs.org/docs/pages/InstancedMesh.html"
+  },
+  {
+    "name": "Frustum Culling",
+    "mechanism": "Reject objects outside view planes",
+    "benefit": "free budget for visible detail",
+    "genres": "TPS, Open World",
+    "engines": "Three.js / R3F, WebGL2, Godot, Unity, Unreal; Phaser 3 for pooling, batching and scaling",
+    "apply": "valid conservative bounds",
+    "avoid": "shader deforms outside bounds",
+    "cost": {
+      "cpu": "medium",
+      "gpu": "low",
+      "memory": "low",
+      "rationale": "bounds tests save invisible work"
+    },
+    "mobile": "suitable",
+    "interaction": "refresh animated bounds; shadow camera differs",
+    "example": "mesh.frustumCulled=true",
+    "alternative": "coarse room visibility",
+    "verify": "pan across frame edge",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/performance/optimizing_3d_performance.html"
+  },
+  {
+    "name": "Occlusion Culling",
+    "mechanism": "Reject objects hidden by large occluders",
+    "benefit": "maintain detail in corridors",
+    "genres": "FPS, Horror",
+    "engines": "Three.js / R3F, WebGL2, Godot, Unity, Unreal; Phaser 3 for pooling, batching and scaling",
+    "apply": "closed opaque spaces",
+    "avoid": "open vistas or synchronous readback",
+    "cost": {
+      "cpu": "medium",
+      "gpu": "medium",
+      "memory": "medium",
+      "rationale": "hierarchy, depth pyramid or visibility cells"
+    },
+    "mobile": "conditional",
+    "interaction": "conservative temporal fallback",
+    "example": "drawIfVisible(cell,previousDepth)",
+    "alternative": "portal visibility lists",
+    "verify": "turn rapidly around corner",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/3d/occlusion_culling.html"
+  },
+  {
+    "name": "Draw Call Batching",
+    "mechanism": "Combine compatible surfaces",
+    "benefit": "less CPU hitching",
+    "genres": "Strategy, Casual",
+    "engines": "Three.js / R3F, WebGL2, Godot, Unity, Unreal; Phaser 3 for pooling, batching and scaling",
+    "apply": "shared material and order",
+    "avoid": "batch defeats visibility",
+    "cost": {
+      "cpu": "medium",
+      "gpu": "low",
+      "memory": "medium",
+      "rationale": "prepare shared buffers for fewer submits"
+    },
+    "mobile": "suitable",
+    "interaction": "compare against instancing; preserve blend order",
+    "example": "merged=mergeGeometries(staticGeos)",
+    "alternative": "sort opaque draws by material",
+    "verify": "compare submission time and submitted triangles",
+    "source": "https://r3f.docs.pmnd.rs/advanced/scaling-performance"
+  },
+  {
+    "name": "Geometry Optimization",
+    "mechanism": "Remove invisible faces and reorder indices",
+    "benefit": "preserve silhouette per vertex",
+    "genres": "Simulation, Racing",
+    "engines": "Three.js / R3F, WebGL2, Godot, Unity, Unreal; Phaser 3 for pooling, batching and scaling",
+    "apply": "measured vertex cost",
+    "avoid": "breaks rig, UVs or collider",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "low",
+      "rationale": "offline simplification reduces bandwidth"
+    },
+    "mobile": "suitable",
+    "interaction": "split hard normals and protect seams",
+    "example": "indices=optimizeVertexCache(indices)",
+    "alternative": "author simpler proxy",
+    "verify": "inspect silhouette and seams at closest view",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/performance/optimizing_3d_performance.html"
+  },
+  {
+    "name": "Texture Compression",
+    "mechanism": "Encode maps into GPU-native blocks",
+    "benefit": "fit more surface detail",
+    "genres": "Open World, Mobile",
+    "engines": "Three.js / R3F, WebGL2, Godot, Unity, Unreal; Phaser 3 for pooling, batching and scaling",
+    "apply": "supported block formats",
+    "avoid": "fine UI alpha or noisy normal artifacts",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "low",
+      "rationale": "native block sampling reduces residency"
+    },
+    "mobile": "suitable",
+    "interaction": "query formats; color and data differ",
+    "example": "chooseFormat(astc,etc2,rgbaFallback)",
+    "alternative": "reduce dimensions",
+    "verify": "compare resident bytes and normal artifacts",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices"
+  },
+  {
+    "name": "KTX2",
+    "mechanism": "Transcode Basis textures to available blocks",
+    "benefit": "faster asset delivery when size falls",
+    "genres": "RPG, Open World",
+    "engines": "Three.js / R3F, WebGL2, Godot, Unity, Unreal; Phaser 3 for pooling, batching and scaling",
+    "apply": "worker and transcoder available",
+    "avoid": "tiny assets or missing fallback",
+    "cost": {
+      "cpu": "medium",
+      "gpu": "medium",
+      "memory": "low",
+      "rationale": "transcode startup, smaller resident maps when supported"
+    },
+    "mobile": "conditional",
+    "interaction": "set path and detect GPU before load",
+    "example": "loader.setTranscoderPath('/basis/').detectSupport(renderer)",
+    "alternative": "native platform assets",
+    "verify": "measure transfer, decode peak and resident format",
+    "source": "https://threejs.org/docs/pages/KTX2Loader.html"
+  },
+  {
+    "name": "Mesh Compression",
+    "mechanism": "Compress indices and attributes for transfer",
+    "benefit": "shorter loads when bandwidth dominates",
+    "genres": "RPG, Simulation",
+    "engines": "Three.js / R3F, WebGL2, Godot, Unity, Unreal; Phaser 3 for pooling, batching and scaling",
+    "apply": "large static downloads",
+    "avoid": "decode-bound startup",
+    "cost": {
+      "cpu": "high",
+      "gpu": "low",
+      "memory": "medium",
+      "rationale": "decode CPU and scratch buffers; runtime mesh remains"
+    },
+    "mobile": "conditional",
+    "interaction": "worker and decoder must match glTF extension",
+    "example": "gltfLoader.setDRACOLoader(draco)",
+    "alternative": "pre-simplify geometry",
+    "verify": "compare cold startup and quantized normals",
+    "source": "https://threejs.org/docs/pages/DRACOLoader.html"
+  },
+  {
+    "name": "Shader Optimization",
+    "mechanism": "Remove dead branches and bound loops",
+    "benefit": "save time for key effects",
+    "genres": "FPS, Racing",
+    "engines": "Three.js / R3F, WebGL2, Godot, Unity, Unreal; Phaser 3 for pooling, batching and scaling",
+    "apply": "measured shader bottleneck",
+    "avoid": "precision loss or variant explosion",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "low",
+      "rationale": "hoist invariant ALU and reduce fetches"
+    },
+    "mobile": "suitable",
+    "interaction": "warm common variants and retain linear math",
+    "example": "await renderer.compileAsync(scene,camera)",
+    "alternative": "simpler shared material",
+    "verify": "measure first reveal and warmed GPU time",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices"
+  },
+  {
+    "name": "Dynamic Resolution",
+    "mechanism": "Scale render grid without resizing HUD",
+    "benefit": "stable motion under fill pressure",
+    "genres": "TPS, Racing",
+    "engines": "Three.js / R3F, WebGL2, Godot, Unity, Unreal; Phaser 3 for pooling, batching and scaling",
+    "apply": "GPU limited",
+    "avoid": "CPU bound or pixel grid",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "medium",
+      "rationale": "occasional render-target resize; lower fill"
+    },
+    "mobile": "suitable",
+    "interaction": "reset temporal history; clamp scale",
+    "example": "renderer.setPixelRatio(dpr*scale)",
+    "alternative": "one fixed render scale",
+    "verify": "check text and frametime during resize",
+    "source": "https://r3f.docs.pmnd.rs/advanced/scaling-performance"
+  },
+  {
+    "name": "Adaptive Quality",
+    "mechanism": "Use thresholds and a cooldown to select a tier",
+    "benefit": "less quality oscillation",
+    "genres": "Action, Simulation",
+    "engines": "Three.js / R3F, WebGL2, Godot, Unity, Unreal; Phaser 3 for pooling, batching and scaling",
+    "apply": "reversible tier settings",
+    "avoid": "competitive target visibility changes",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "low",
+      "rationale": "windowed sampling and discrete settings"
+    },
+    "mobile": "suitable",
+    "interaction": "avoid two independent resolution controllers",
+    "example": "tier=controller.push(frameMs)",
+    "alternative": "manual tier",
+    "verify": "replay sawtooth load and count switches",
+    "source": "https://r3f.docs.pmnd.rs/advanced/scaling-performance"
+  },
+  {
+    "name": "Object Pooling",
+    "mechanism": "Recycle expired objects with full reset",
+    "benefit": "less allocation jitter",
+    "genres": "Action, Casual",
+    "engines": "Three.js / R3F, WebGL2, Godot, Unity, Unreal; Phaser 3 for pooling, batching and scaling",
+    "apply": "bursty short-lived effects",
+    "avoid": "uncapped retained pool",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "medium",
+      "rationale": "reuse objects at cost of reserved slots"
+    },
+    "mobile": "suitable",
+    "interaction": "clear callbacks and timers on release",
+    "example": "sprite=group.getFirstDead(false)",
+    "alternative": "bound burst rate",
+    "verify": "stress and count allocations, stale callbacks",
+    "source": "https://docs.phaser.io/phaser/concepts/gameobjects/group"
+  },
+  {
+    "name": "Resource Disposal",
+    "mechanism": "Release uniquely owned buffers after last consumer",
+    "benefit": "prevent long-session degradation",
+    "genres": "RPG, Open World",
+    "engines": "Three.js / R3F, WebGL2, Godot, Unity, Unreal; Phaser 3 for pooling, batching and scaling",
+    "apply": "known resource ownership",
+    "avoid": "shared assets still referenced",
+    "cost": {
+      "cpu": "medium",
+      "gpu": "low",
+      "memory": "low",
+      "rationale": "lifetime tracking frees GPU allocations"
+    },
+    "mobile": "suitable",
+    "interaction": "reference-count shared textures separately",
+    "example": "geometry.dispose(); material.dispose(); texture.dispose()",
+    "alternative": "reuse one cache with eviction",
+    "verify": "cycle scenes and compare post-warm plateaus",
+    "source": "https://threejs.org/manual/pages/how-to-dispose-of-objects.html"
+  }
+]

@@ -1,0 +1,149 @@
+[
+  {
+    "name": "Toon Shading",
+    "mechanism": "Remap diffuse response through a ramp",
+    "benefit": "controlled graphic shapes",
+    "genres": "Anime, RPG",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "authored palette",
+    "avoid": "realistic material continuity",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "low",
+      "rationale": "one ramp fetch or piecewise math"
+    },
+    "mobile": "suitable",
+    "interaction": "use nearest ramp sampling and stable normals",
+    "example": "new THREE.MeshToonMaterial({gradientMap:ramp})",
+    "alternative": "two flat tints",
+    "verify": "rotate key and check face readability",
+    "source": "https://threejs.org/docs/pages/MeshToonMaterial.html"
+  },
+  {
+    "name": "Cel Shading",
+    "mechanism": "Quantize key lighting into discrete tones",
+    "benefit": "flat animation-like bands",
+    "genres": "Anime, Action",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "deliberate tonal grouping",
+    "avoid": "noisy normal maps",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "low",
+      "rationale": "thresholded dot product"
+    },
+    "mobile": "suitable",
+    "interaction": "soften threshold by derivatives to prevent aliasing",
+    "example": "lit=mix(shade,key,step(0.45,dot(N,L)))",
+    "alternative": "paint bands in sprites",
+    "verify": "check contour crawl across poses",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html"
+  },
+  {
+    "name": "Outline Rendering",
+    "mechanism": "Detect selected boundaries",
+    "benefit": "foreground separation",
+    "genres": "Anime, Puzzle",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "silhouettes lack contrast",
+    "avoid": "dense tiny distant props",
+    "cost": {
+      "cpu": "medium",
+      "gpu": "medium",
+      "memory": "medium",
+      "rationale": "mask, edge pass or expanded hull"
+    },
+    "mobile": "conditional",
+    "interaction": "scale line by resolution; depth test hidden objects",
+    "example": "outline.selectedObjects=[hero]",
+    "alternative": "paint sprite stroke",
+    "verify": "inspect joints against bright and dark surfaces",
+    "source": "https://threejs.org/docs/pages/OutlinePass.html"
+  },
+  {
+    "name": "Rim Lighting",
+    "mechanism": "Brighten glancing normals",
+    "benefit": "clear profile against background",
+    "genres": "Anime, TPS",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "backlit subject",
+    "avoid": "every prop competes for focus",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "low",
+      "rationale": "view-facing dot and falloff"
+    },
+    "mobile": "suitable",
+    "interaction": "mask by key direction; avoid bloom clipping",
+    "example": "rim=pow(1.0-max(dot(N,V),0.0),3.0)",
+    "alternative": "colored silhouette offset",
+    "verify": "turn model through highlights",
+    "source": "https://docs.godotengine.org/en/stable/classes/class_basematerial3d.html"
+  },
+  {
+    "name": "Stylized Shadows",
+    "mechanism": "Tint shadow band by palette index",
+    "benefit": "unified cool shade",
+    "genres": "Anime, Strategy",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "known two-tone palette",
+    "avoid": "physically calibrated output",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "low",
+      "rationale": "reuse visibility and palette lookup"
+    },
+    "mobile": "suitable",
+    "interaction": "avoid double multiplying AO",
+    "example": "c=mix(coolShadow,warmLight,visibility)",
+    "alternative": "paint one contact patch",
+    "verify": "compare shadow color under two skies",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html"
+  },
+  {
+    "name": "Hand Painted Materials",
+    "mechanism": "Encode form and hue shifts directly into albedo",
+    "benefit": "strong art identity",
+    "genres": "RPG, Casual",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "UV budget and style sheet",
+    "avoid": "changing light contradicts baked highlights",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "medium",
+      "rationale": "single authored atlas lookup"
+    },
+    "mobile": "suitable",
+    "interaction": "reduce secondary lighting; preserve brush scale",
+    "example": "albedo=texture(paintedAtlas,uv).rgb",
+    "alternative": "vertex color gradient",
+    "verify": "inspect seams, consistency and mip readability",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html"
+  },
+  {
+    "name": "Anime Style Lighting",
+    "mechanism": "Bias face and hair response to the key",
+    "benefit": "stable eyes and designed hair highlights",
+    "genres": "Anime, Action",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "facial mask and stable light",
+    "avoid": "photoreal actors",
+    "cost": {
+      "cpu": "low",
+      "gpu": "medium",
+      "memory": "low",
+      "rationale": "ramp and separate face mask"
+    },
+    "mobile": "suitable",
+    "interaction": "combine with rim sparingly; separate face normals",
+    "example": "shade=mix(bodyBand,faceBand,faceMask)",
+    "alternative": "fixed face fill",
+    "verify": "compare eyes during a full head turn",
+    "source": "https://threejs.org/docs/pages/MeshToonMaterial.html"
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "targets": {
+    "desktop-balanced": 60,
+    "desktop-high": 60,
+    "mobile-balanced": 30,
+    "mobile-high": 60
+  },
+  "profiles": {
+    "Low": {
+      "scale": 0.75,
+      "particles": 0.25,
+      "shadow": 0
+    },
+    "Medium": {
+      "scale": 0.9,
+      "particles": 0.55,
+      "shadow": 512
+    },
+    "High": {
+      "scale": 1,
+      "particles": 1,
+      "shadow": 1024
+    },
+    "Ultra": {
+      "scale": 1,
+      "particles": 1.5,
+      "shadow": 2048
+    },
+    "Adaptive": {
+      "start": "High",
+      "window": 60,
+      "settle": 180,
+      "down": 1.16,
+      "up": 0.8
+    }
+  }
+}

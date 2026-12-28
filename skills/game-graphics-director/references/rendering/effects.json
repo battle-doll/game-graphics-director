@@ -1,0 +1,170 @@
+[
+  {
+    "name": "Particle Systems",
+    "mechanism": "Emit finite-lived particles with seeded spread",
+    "benefit": "readable bursts",
+    "genres": "Action, Casual",
+    "engines": "Three.js / R3F, WebGL2, Godot, Unity; Phaser 3 via sprites or custom pipelines",
+    "apply": "events carry direction",
+    "avoid": "overlap covers hit region",
+    "cost": {
+      "cpu": "medium",
+      "gpu": "medium",
+      "memory": "medium",
+      "rationale": "CPU updates plus blended quads and pool"
+    },
+    "mobile": "suitable",
+    "interaction": "pool sprites; cap opacity",
+    "example": "emitter.explode(12,x,y)",
+    "alternative": "one animated puff",
+    "verify": "stress simultaneous hits and count active sprites",
+    "source": "https://docs.phaser.io/phaser/concepts/gameobjects/particles"
+  },
+  {
+    "name": "GPU Particles",
+    "mechanism": "Update particle state in GPU passes",
+    "benefit": "dense inexpensive CPU-side swarms",
+    "genres": "Action, Open World",
+    "engines": "Three.js / R3F, WebGL2, Godot, Unity; Phaser 3 via sprites or custom pipelines",
+    "apply": "GPU budget and device support",
+    "avoid": "gameplay depends on readback",
+    "cost": {
+      "cpu": "low",
+      "gpu": "high",
+      "memory": "high",
+      "rationale": "parallel simulation and state buffers"
+    },
+    "mobile": "conditional",
+    "interaction": "avoid sync; provide CPU fallback",
+    "example": "velocity+=gravity*dt; position+=velocity*dt",
+    "alternative": "bounded sprite pool",
+    "verify": "inspect bounds and check frame time under load",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/3d/particles/index.html"
+  },
+  {
+    "name": "Decals",
+    "mechanism": "Project detail onto receivers",
+    "benefit": "persistent wear and impacts",
+    "genres": "FPS, Racing",
+    "engines": "Three.js / R3F, WebGL2, Godot, Unity; Phaser 3 via sprites or custom pipelines",
+    "apply": "known receivers",
+    "avoid": "coplanar stacking or unbounded lifetime",
+    "cost": {
+      "cpu": "medium",
+      "gpu": "medium",
+      "memory": "medium",
+      "rationale": "projection volumes, draw overhead and atlases"
+    },
+    "mobile": "conditional",
+    "interaction": "depth bias and masks; prune oldest",
+    "example": "decal.normal=hit.normal; decal.center=hit.point",
+    "alternative": "bake details",
+    "verify": "inspect angled impacts and repeated shots",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/3d/using_decals.html"
+  },
+  {
+    "name": "Trail Rendering",
+    "mechanism": "Connect recent samples into a taper",
+    "benefit": "communicate path",
+    "genres": "Action, Racing",
+    "engines": "Three.js / R3F, WebGL2, Godot, Unity; Phaser 3 via sprites or custom pipelines",
+    "apply": "fast weapons or vehicles",
+    "avoid": "teleports or dense multiplayer",
+    "cost": {
+      "cpu": "low",
+      "gpu": "medium",
+      "memory": "medium",
+      "rationale": "short point history, ribbon fill"
+    },
+    "mobile": "suitable",
+    "interaction": "reset history on discontinuity",
+    "example": "width=baseWidth*(1-age/lifetime)",
+    "alternative": "two fading poses",
+    "verify": "look for stretching across reset",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/3d/particles/trails.html"
+  },
+  {
+    "name": "Distortion",
+    "mechanism": "Offset a scene sample with a vector field",
+    "benefit": "heat shimmer",
+    "genres": "FPS, Action",
+    "engines": "Three.js / R3F, WebGL2, Godot, Unity; Phaser 3 via sprites or custom pipelines",
+    "apply": "localized masks",
+    "avoid": "UI, discomfort or missing color copy",
+    "cost": {
+      "cpu": "low",
+      "gpu": "medium",
+      "memory": "high",
+      "rationale": "scene copy plus dependent lookup"
+    },
+    "mobile": "conditional",
+    "interaction": "before UI; clamp edges",
+    "example": "color=texture(scene,clamp(uv+offset,0.0,1.0))",
+    "alternative": "animated transparent sprite",
+    "verify": "move source to screen edge",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/shaders/screen-reading_shaders.html"
+  },
+  {
+    "name": "Dissolve",
+    "mechanism": "Threshold a mask and light its contour",
+    "benefit": "intentional material reveal",
+    "genres": "Anime, RPG",
+    "engines": "Three.js / R3F, WebGL2, Godot, Unity; Phaser 3 via sprites or custom pipelines",
+    "apply": "controlled spawn timing",
+    "avoid": "hides active targets",
+    "cost": {
+      "cpu": "low",
+      "gpu": "medium",
+      "memory": "low",
+      "rationale": "threshold and noise lookup; discarded fragments"
+    },
+    "mobile": "suitable",
+    "interaction": "shadow pass uses same threshold",
+    "example": "if(noiseValue<cutoff) discard;",
+    "alternative": "alpha fade",
+    "verify": "check both endpoints and cast shadow",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html"
+  },
+  {
+    "name": "Impact Effects",
+    "mechanism": "Synchronize directional flash with contact",
+    "benefit": "confirm damage",
+    "genres": "Action, FPS",
+    "engines": "Three.js / R3F, WebGL2, Godot, Unity; Phaser 3 via sprites or custom pipelines",
+    "apply": "confirmed hit event",
+    "avoid": "unconfirmed attack or repeated flashes",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "low",
+      "rationale": "event-driven short pooled sprites"
+    },
+    "mobile": "suitable",
+    "interaction": "respect reduced motion and hit timing",
+    "example": "if(hitConfirmed) burst(hit.pos,hit.normal)",
+    "alternative": "single tint pulse",
+    "verify": "replay hit and miss separately",
+    "source": "https://docs.phaser.io/phaser/concepts/gameobjects/particles"
+  },
+  {
+    "name": "Weather Effects",
+    "mechanism": "Recycle weather around viewer",
+    "benefit": "motion and atmosphere",
+    "genres": "Racing, Survival",
+    "engines": "Three.js / R3F, WebGL2, Godot, Unity; Phaser 3 via sprites or custom pipelines",
+    "apply": "exterior scene",
+    "avoid": "dense flakes mask hazards",
+    "cost": {
+      "cpu": "low",
+      "gpu": "medium",
+      "memory": "medium",
+      "rationale": "bounded field and transparent fill"
+    },
+    "mobile": "conditional",
+    "interaction": "indoor volumes and fog contrast",
+    "example": "y=top-mod(seedY+time*speed,span)",
+    "alternative": "two scrolling layers",
+    "verify": "drive from outdoor to indoor views",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/3d/particles/index.html"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "genre": "Racing",
+  "dimension": "3D",
+  "artStyle": "low poly alpine",
+  "camera": "chase",
+  "platform": "desktop",
+  "assetLicense": "MIT; original procedural geometry and textures",
+  "issues": ["ice contrast", "ground contact"]
+}

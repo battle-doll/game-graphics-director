@@ -1,0 +1,62 @@
+{
+  "flat scene": [
+    "lighting",
+    "Check value hierarchy in grayscale; turn the key off before adding post."
+  ],
+  "plastic surface": [
+    "texture",
+    "Inspect roughness and dielectric response with an environment ramp."
+  ],
+  "ground contact": [
+    "rendering",
+    "Inspect contact patches, floating pivots, depth bias and foot placement."
+  ],
+  "unnatural shadows": [
+    "lighting",
+    "Isolate caster, receiver and map coverage before bias changes."
+  ],
+  "texture repetition": [
+    "texture",
+    "Inspect UV frequency; vary macro color before adding more samples."
+  ],
+  "weak depth": [
+    "composition",
+    "Compare planes at native scale and vary value spacing."
+  ],
+  "low density": [
+    "art direction",
+    "Establish focal clusters before spending draw budget."
+  ],
+  "excessive post": [
+    "rendering",
+    "Bypass passes in reverse order; check display transforms."
+  ],
+  "style mismatch": [
+    "art direction",
+    "Collect palette, silhouette and material outliers against approved frames."
+  ],
+  "layer separation": [
+    "composition",
+    "Check actor against the same background in grayscale and motion."
+  ],
+  "HUD contrast": [
+    "UI",
+    "Check glyphs over brightest and darkest frames at target DPR."
+  ],
+  "unnatural movement": [
+    "animation",
+    "Compare root and foot timing to a fixed input trace; separate camera lag."
+  ],
+  "poor source assets": [
+    "modeling",
+    "Inspect silhouette at intended distance and UV seams before shader work."
+  ],
+  "ice contrast": [
+    "texture",
+    "Compare lane and ice highlights while turning."
+  ],
+  "hit readability": [
+    "animation",
+    "Compare impact cue with confirmed hit tick."
+  ]
+}

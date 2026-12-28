@@ -1,0 +1,254 @@
+[
+  {
+    "name": "Bloom",
+    "mechanism": "Spread selected bright energy",
+    "benefit": "emissive emphasis",
+    "genres": "Anime, Racing",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "isolated HDR sources",
+    "avoid": "text or snow clips",
+    "cost": {
+      "cpu": "low",
+      "gpu": "medium",
+      "memory": "high",
+      "rationale": "downsample chain, blur and composite"
+    },
+    "mobile": "conditional",
+    "interaction": "threshold before tone mapping; exclude HUD",
+    "example": "composer.addPass(new UnrealBloomPass(size,0.35,0.4,1.1))",
+    "alternative": "additive soft sprite",
+    "verify": "check small text, highlight fraction and halos",
+    "source": "https://threejs.org/docs/pages/UnrealBloomPass.html"
+  },
+  {
+    "name": "Motion Blur",
+    "mechanism": "Integrate along shutter trajectories",
+    "benefit": "speed cues",
+    "genres": "Racing, Simulation",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "consistent velocity and opt-out",
+    "avoid": "pixel art or precision aiming",
+    "cost": {
+      "cpu": "low",
+      "gpu": "high",
+      "memory": "high",
+      "rationale": "velocity target and multi-tap integration"
+    },
+    "mobile": "avoid by default",
+    "interaction": "reset on cuts; mask UI and player",
+    "example": "uvSample=uv-velocity*shutter*t",
+    "alternative": "speed lines at edges",
+    "verify": "compare target identification while steering",
+    "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/post-process-effects-in-unreal-engine"
+  },
+  {
+    "name": "Depth of Field",
+    "mechanism": "Vary blur by focus distance",
+    "benefit": "direct attention",
+    "genres": "RPG, Horror",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "controlled dialogue camera",
+    "avoid": "combat or small text",
+    "cost": {
+      "cpu": "low",
+      "gpu": "high",
+      "memory": "high",
+      "rationale": "depth-aware bokeh gathers and near/far buffers"
+    },
+    "mobile": "avoid by default",
+    "interaction": "depth edge rejection before HUD",
+    "example": "composer.addPass(new BokehPass(scene,camera,{focus:4}))",
+    "alternative": "background value reduction",
+    "verify": "rack focus across hair silhouettes",
+    "source": "https://threejs.org/docs/pages/BokehPass.html"
+  },
+  {
+    "name": "Color Grading",
+    "mechanism": "Remap colors through a calibrated transform",
+    "benefit": "coherent palette",
+    "genres": "Horror, Action",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "matched working space",
+    "avoid": "breaks hazard colors",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "low",
+      "rationale": "single lookup and small LUT"
+    },
+    "mobile": "suitable",
+    "interaction": "use LUT authored for correct display transform",
+    "example": "grade.lut=lookTexture; grade.intensity=0.4",
+    "alternative": "contrast curve",
+    "verify": "compare skin, warnings and grayscale ramp",
+    "source": "https://threejs.org/docs/pages/LUTPass.html"
+  },
+  {
+    "name": "Tone Mapping",
+    "mechanism": "Compress scene radiance for display",
+    "benefit": "recover highlights",
+    "genres": "Racing, RPG",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "linear HDR pipeline",
+    "avoid": "already display-encoded pass",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "low",
+      "rationale": "analytic display compression"
+    },
+    "mobile": "suitable",
+    "interaction": "one output transform; keep UI display-referred",
+    "example": "renderer.toneMapping=THREE.ACESFilmicToneMapping",
+    "alternative": "exposure clamp",
+    "verify": "inspect white snow and black levels on ramp",
+    "source": "https://threejs.org/docs/pages/WebGLRenderer.html"
+  },
+  {
+    "name": "HDR",
+    "mechanism": "Store energy above display white",
+    "benefit": "retain highlight color through effects",
+    "genres": "Simulation, FPS",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "format support and output transform",
+    "avoid": "low bandwidth or unsupported float targets",
+    "cost": {
+      "cpu": "low",
+      "gpu": "medium",
+      "memory": "high",
+      "rationale": "high precision intermediate target increases bandwidth"
+    },
+    "mobile": "conditional",
+    "interaction": "HDR buffer is not HDR display output",
+    "example": "new THREE.WebGLRenderTarget(w,h,{type:THREE.HalfFloatType})",
+    "alternative": "LDR authored palette",
+    "verify": "test format capability and output clipping",
+    "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/post-process-effects-in-unreal-engine"
+  },
+  {
+    "name": "Vignette",
+    "mechanism": "Attenuate peripheral brightness",
+    "benefit": "focus on center",
+    "genres": "Horror, RPG",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "central subject",
+    "avoid": "edge threats or minimap",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "low",
+      "rationale": "analytic distance multiply"
+    },
+    "mobile": "suitable",
+    "interaction": "blend before HUD; avoid stacking lens masks",
+    "example": "c*=1.0-amount*smoothstep(0.2,0.7,length(uv-0.5))",
+    "alternative": "light the subject",
+    "verify": "inspect all four corners",
+    "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/post-process-effects-in-unreal-engine"
+  },
+  {
+    "name": "Film Grain",
+    "mechanism": "Modulate luminance with noise",
+    "benefit": "soften clean gradients",
+    "genres": "Horror, Survival",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "intentional film texture",
+    "avoid": "pixel art or accessibility sensitivity",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "low",
+      "rationale": "one noise sample or hash"
+    },
+    "mobile": "conditional",
+    "interaction": "apply after temporal reconstruction; fixed seed in tests",
+    "example": "composer.addPass(new FilmPass(0.1,false))",
+    "alternative": "static dither tile",
+    "verify": "check compression and still-frame crawl",
+    "source": "https://threejs.org/docs/pages/FilmPass.html"
+  },
+  {
+    "name": "FXAA",
+    "mechanism": "Smooth high-contrast edges in screen space",
+    "benefit": "less stair stepping",
+    "genres": "Casual, Action",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "LDR output and no multisampling",
+    "avoid": "pixel-precise UI",
+    "cost": {
+      "cpu": "low",
+      "gpu": "medium",
+      "memory": "low",
+      "rationale": "single-pass contrast taps"
+    },
+    "mobile": "suitable",
+    "interaction": "set reciprocal drawing-buffer size; before UI",
+    "example": "composer.addPass(new FXAAPass())",
+    "alternative": "higher native scale where affordable",
+    "verify": "compare diagonal rails and fine text",
+    "source": "https://threejs.org/docs/pages/FXAAPass.html"
+  },
+  {
+    "name": "SMAA",
+    "mechanism": "Classify edge patterns before blending",
+    "benefit": "cleaner thin diagonals",
+    "genres": "Strategy, Racing",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "lookup textures available",
+    "avoid": "very tight pass budget",
+    "cost": {
+      "cpu": "low",
+      "gpu": "medium",
+      "memory": "medium",
+      "rationale": "edge detection, weight and blend surfaces"
+    },
+    "mobile": "conditional",
+    "interaction": "set render size; avoid duplicate FXAA",
+    "example": "composer.addPass(new SMAAPass())",
+    "alternative": "FXAA",
+    "verify": "pan wire fences and inspect edge loss",
+    "source": "https://threejs.org/docs/pages/SMAAPass.html"
+  },
+  {
+    "name": "TAA",
+    "mechanism": "Reproject jittered frames into history",
+    "benefit": "stable thin geometry",
+    "genres": "TPS, Open World",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "reliable motion and history invalidation",
+    "avoid": "pixel art or erratic cuts",
+    "cost": {
+      "cpu": "low",
+      "gpu": "high",
+      "memory": "high",
+      "rationale": "history, motion vectors and neighborhood clamp"
+    },
+    "mobile": "avoid by default",
+    "interaction": "reset after teleport; mask transparent effects",
+    "example": "outColor=mix(current,clamp(history,lo,hi),confidence)",
+    "alternative": "SMAA",
+    "verify": "inspect disocclusion trails on fast turns",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/3d/3d_antialiasing.html"
+  },
+  {
+    "name": "MSAA",
+    "mechanism": "Sample polygon boundaries multiple times",
+    "benefit": "clean geometric contours",
+    "genres": "Racing, Simulation",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "forward pass with sample support",
+    "avoid": "fill bound post chain or alpha shimmer",
+    "cost": {
+      "cpu": "low",
+      "gpu": "medium",
+      "memory": "high",
+      "rationale": "per-sample coverage and resolves"
+    },
+    "mobile": "conditional",
+    "interaction": "resolve before sampling; choose at context creation",
+    "example": "new THREE.WebGLRenderer({antialias:true})",
+    "alternative": "FXAA",
+    "verify": "compare rail edge and render target cost",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/3d/3d_antialiasing.html"
+  }
+]

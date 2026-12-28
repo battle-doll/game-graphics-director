@@ -1,0 +1,212 @@
+[
+  {
+    "name": "Planar Reflection",
+    "mechanism": "Mirror a camera across a plane and clip",
+    "benefit": "coherent lake reflection",
+    "genres": "Racing, Simulation",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "one dominant plane",
+    "avoid": "many curved puddles",
+    "cost": {
+      "cpu": "high",
+      "gpu": "high",
+      "memory": "high",
+      "rationale": "second camera submission, shading and color buffer"
+    },
+    "mobile": "avoid by default",
+    "interaction": "exclude reflector from pass; handle oblique clipping",
+    "example": "reflectedY=2*waterY-cameraY",
+    "alternative": "static probe",
+    "verify": "cross horizon and inspect clipping",
+    "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/planar-reflections-in-unreal-engine"
+  },
+  {
+    "name": "Screen Space Reflection",
+    "mechanism": "March reflected directions through view depth",
+    "benefit": "responsive wet roads",
+    "genres": "FPS, Racing",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "opaque surfaces on screen",
+    "avoid": "mirror needs hidden detail",
+    "cost": {
+      "cpu": "low",
+      "gpu": "high",
+      "memory": "high",
+      "rationale": "depth ray marching and history color"
+    },
+    "mobile": "avoid by default",
+    "interaction": "fall back to probe outside screen",
+    "example": "color=mix(probe,screenHit,confidence)",
+    "alternative": "prefiltered cube",
+    "verify": "pan reflected object offscreen",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html"
+  },
+  {
+    "name": "Reflection Probe",
+    "mechanism": "Sample a spatially local capture",
+    "benefit": "interior-specific specular",
+    "genres": "Horror, RPG",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "rooms with bounded normals",
+    "avoid": "rapid full-scene recapture",
+    "cost": {
+      "cpu": "medium",
+      "gpu": "medium",
+      "memory": "high",
+      "rationale": "capture six faces periodically; store filtered mips"
+    },
+    "mobile": "conditional",
+    "interaction": "blend overlapping volumes; exclude self",
+    "example": "probeWeight=clamp(1-distance/radius,0,1)",
+    "alternative": "one level environment",
+    "verify": "walk through a doorway and check popping",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/3d/reflection_probes.html"
+  },
+  {
+    "name": "Cubemap",
+    "mechanism": "Index six textures with direction",
+    "benefit": "continuous sky and distant reflection",
+    "genres": "Racing, FPS",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "distant environment",
+    "avoid": "tight local parallax",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "medium",
+      "rationale": "six resident faces; fixed lookups"
+    },
+    "mobile": "conditional",
+    "interaction": "coordinate handedness and mip seams",
+    "example": "scene.background=new THREE.CubeTextureLoader().load(faces)",
+    "alternative": "gradient sky",
+    "verify": "inspect six joins on camera roll",
+    "source": "https://threejs.org/docs/pages/CubeCamera.html"
+  },
+  {
+    "name": "Volumetric Lighting",
+    "mechanism": "Accumulate in-scattering through density",
+    "benefit": "visible light shafts",
+    "genres": "Horror, Survival",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "specific beams motivate haze",
+    "avoid": "HUD or fast threats obscured",
+    "cost": {
+      "cpu": "medium",
+      "gpu": "high",
+      "memory": "high",
+      "rationale": "froxel scattering, light lists and history"
+    },
+    "mobile": "avoid by default",
+    "interaction": "needs depth and shadow sampling; check reprojection",
+    "example": "radiance+=transmittance*density*light*ds",
+    "alternative": "additive shaft cards",
+    "verify": "turn rapidly through cone",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/3d/volumetric_fog.html"
+  },
+  {
+    "name": "Atmospheric Scattering",
+    "mechanism": "Evaluate solar scattering with altitude",
+    "benefit": "coherent sunset gradients",
+    "genres": "Simulation, Open World",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "long vistas",
+    "avoid": "closed environments",
+    "cost": {
+      "cpu": "low",
+      "gpu": "medium",
+      "memory": "high",
+      "rationale": "sky integration amortized with LUT storage"
+    },
+    "mobile": "conditional",
+    "interaction": "share sun with key and fog",
+    "example": "sky=texture(skyLUT,vec2(viewHeight,sunAngle)).rgb",
+    "alternative": "painted gradient",
+    "verify": "inspect zenith, horizon and sunset banding",
+    "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/sky-atmosphere-component-in-unreal-engine"
+  },
+  {
+    "name": "Height Fog",
+    "mechanism": "Decay density with altitude along view",
+    "benefit": "separated valley layers",
+    "genres": "Racing, Survival",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "varied terrain height",
+    "avoid": "critical low silhouettes",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "low",
+      "rationale": "analytic exponent; no volume grid"
+    },
+    "mobile": "suitable",
+    "interaction": "combine with aerial perspective only once",
+    "example": "f=1-exp(-distance*density*exp(-k*height))",
+    "alternative": "linear distance fog",
+    "verify": "verify near-ground hazards on slopes",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html"
+  },
+  {
+    "name": "Water Rendering",
+    "mechanism": "Combine wave normals and Fresnel reflectance",
+    "benefit": "readable moving water",
+    "genres": "Open World, Simulation",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "important water traversal",
+    "avoid": "tiny background stream",
+    "cost": {
+      "cpu": "medium",
+      "gpu": "high",
+      "memory": "high",
+      "rationale": "waves, depth, reflection and refraction buffers"
+    },
+    "mobile": "avoid by default",
+    "interaction": "match physical surface; reject invalid refraction depth",
+    "example": "water=mix(transmitted,reflected,pow(1-NoV,5))",
+    "alternative": "scroll one normal",
+    "verify": "inspect shoreline intersection and camera crossing",
+    "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/water-system-in-unreal-engine"
+  },
+  {
+    "name": "Vegetation",
+    "mechanism": "Cluster varied plant instances by cell",
+    "benefit": "ground-scale density",
+    "genres": "Survival, Open World",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "stable scatter masks",
+    "avoid": "blocks paths or critical aim",
+    "cost": {
+      "cpu": "medium",
+      "gpu": "high",
+      "memory": "high",
+      "rationale": "many instances and alpha overdraw"
+    },
+    "mobile": "conditional",
+    "interaction": "pair with LOD and constrained wind",
+    "example": "for(cell of visibleCells) drawInstances(cell.grass)",
+    "alternative": "paint distant ground cover",
+    "verify": "check overdraw, sight lines and repeated patterns",
+    "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/foliage-mode-in-unreal-engine"
+  },
+  {
+    "name": "Wind Simulation",
+    "mechanism": "Bend tips with world phase and anchored roots",
+    "benefit": "secondary movement",
+    "genres": "RPG, Survival",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "weighted stems",
+    "avoid": "rigid collision indicators",
+    "cost": {
+      "cpu": "low",
+      "gpu": "medium",
+      "memory": "low",
+      "rationale": "vertex offsets avoid per-object updates"
+    },
+    "mobile": "suitable",
+    "interaction": "repeat deformation in shadow pass",
+    "example": "pos.x+=tipWeight*sin(time+root.x)*amplitude",
+    "alternative": "few looping sprite frames",
+    "verify": "inspect root drift and shadow sync",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/performance/vertex_animation/animating_thousands_of_fish.html"
+  }
+]

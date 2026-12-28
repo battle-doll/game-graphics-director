@@ -1,0 +1,212 @@
+[
+  {
+    "name": "Physically Based Rendering",
+    "mechanism": "Conserve energy across diffuse and specular lobes",
+    "benefit": "coherent surfaces across lighting rigs",
+    "genres": "Racing, Simulation",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "calibrated albedo and environment",
+    "avoid": "painted pixel sprites",
+    "cost": {
+      "cpu": "low",
+      "gpu": "medium",
+      "memory": "medium",
+      "rationale": "BRDF and filtered maps; uniforms cheap"
+    },
+    "mobile": "suitable",
+    "interaction": "linear inputs; do not double-light baked albedo",
+    "example": "new THREE.MeshStandardMaterial({roughness:0.62,metalness:0})",
+    "alternative": "diffuse plus one lobe",
+    "verify": "rotate a grey sphere and metal under two environments",
+    "source": "https://threejs.org/docs/pages/MeshStandardMaterial.html"
+  },
+  {
+    "name": "Procedural Noise",
+    "mechanism": "Sum frequency bands of seeded scalar fields",
+    "benefit": "break uniform terrain",
+    "genres": "Survival, Open World",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "world coordinates available",
+    "avoid": "unstable high frequency at distance",
+    "cost": {
+      "cpu": "low",
+      "gpu": "medium",
+      "memory": "low",
+      "rationale": "per-pixel octaves trade ALU for textures"
+    },
+    "mobile": "conditional",
+    "interaction": "attenuate octaves with derivatives",
+    "example": "n=noise(p)+0.5*noise(p*2.0)",
+    "alternative": "tile one baked noise map",
+    "verify": "pan slowly and inspect crawling",
+    "source": "https://docs.godotengine.org/en/stable/classes/class_fastnoiselite.html"
+  },
+  {
+    "name": "Normal Mapping",
+    "mechanism": "Transform a texture normal into lighting space",
+    "benefit": "fine detail without dense meshes",
+    "genres": "FPS, RPG",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "consistent tangent basis",
+    "avoid": "bad mirrored UV seams",
+    "cost": {
+      "cpu": "low",
+      "gpu": "medium",
+      "memory": "medium",
+      "rationale": "extra sample and tangent transform"
+    },
+    "mobile": "suitable",
+    "interaction": "linear data; check green-axis convention",
+    "example": "material.normalMap=normalTexture",
+    "alternative": "bake small details to color",
+    "verify": "sweep grazing light across seam",
+    "source": "https://threejs.org/docs/pages/MeshStandardMaterial.html"
+  },
+  {
+    "name": "Roughness Mapping",
+    "mechanism": "Vary microsurface lobe width by texel",
+    "benefit": "wet and dry patches separate",
+    "genres": "Racing, Action",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "specular response is visible",
+    "avoid": "flat unlit shader",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "medium",
+      "rationale": "scalar sample often packed into ORM"
+    },
+    "mobile": "suitable",
+    "interaction": "green channel in Three; avoid sRGB decode",
+    "example": "material.roughnessMap=orm; material.roughness=1",
+    "alternative": "per-object roughness",
+    "verify": "compare highlight width on ice and snow",
+    "source": "https://threejs.org/docs/pages/MeshStandardMaterial.html"
+  },
+  {
+    "name": "Metallic Mapping",
+    "mechanism": "Mask the transition between conductor and dielectric",
+    "benefit": "bare metal separates from paint",
+    "genres": "Simulation, RPG",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "exposed metal regions",
+    "avoid": "skin, wood or arbitrary glossy plastics",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "medium",
+      "rationale": "one channel, shared ORM storage"
+    },
+    "mobile": "suitable",
+    "interaction": "blue channel in Three with environment reflections",
+    "example": "material.metalnessMap=orm; material.metalness=1",
+    "alternative": "split material constants",
+    "verify": "inspect metal edges and dielectric paint under IBL",
+    "source": "https://threejs.org/docs/pages/MeshStandardMaterial.html"
+  },
+  {
+    "name": "Parallax Mapping",
+    "mechanism": "Offset UV lookup by view direction and depth",
+    "benefit": "shallow relief",
+    "genres": "FPS, Horror",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "close walls with good UVs",
+    "avoid": "silhouette-critical geometry",
+    "cost": {
+      "cpu": "low",
+      "gpu": "high",
+      "memory": "medium",
+      "rationale": "ray steps and height taps at grazing angles"
+    },
+    "mobile": "conditional",
+    "interaction": "needs tangent view vector; fade near edges",
+    "example": "uv+=viewTS.xy*heightScale*(height-0.5)/max(viewTS.z,0.2)",
+    "alternative": "normal map",
+    "verify": "strafe across UV border",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html"
+  },
+  {
+    "name": "Displacement Mapping",
+    "mechanism": "Displace vertices along normals",
+    "benefit": "true ridgeline changes",
+    "genres": "Racing, Open World",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "subdivided render mesh",
+    "avoid": "shared collision proxy or sparse mesh",
+    "cost": {
+      "cpu": "medium",
+      "gpu": "high",
+      "memory": "high",
+      "rationale": "dense vertex grid and height buffer"
+    },
+    "mobile": "avoid by default",
+    "interaction": "expand culling bounds and recompute normals",
+    "example": "material.displacementMap=height; material.displacementScale=0.08",
+    "alternative": "parallax shading",
+    "verify": "compare outline, wheel contact and physics replay",
+    "source": "https://threejs.org/docs/pages/MeshStandardMaterial.html"
+  },
+  {
+    "name": "Texture Blending",
+    "mechanism": "Mix two surfaces with a control mask",
+    "benefit": "snow transitions and wear",
+    "genres": "Open World, Survival",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "mask has material meaning",
+    "avoid": "many layers on fill-limited device",
+    "cost": {
+      "cpu": "low",
+      "gpu": "medium",
+      "memory": "medium",
+      "rationale": "multiple layers sampled per fragment"
+    },
+    "mobile": "conditional",
+    "interaction": "mix in linear space; renormalize normals",
+    "example": "albedo=mix(rock,snow,smoothstep(0.3,0.7,mask))",
+    "alternative": "vertex tint",
+    "verify": "check seams across chunk boundaries",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html"
+  },
+  {
+    "name": "Triplanar Mapping",
+    "mechanism": "Blend axis projections by absolute normal",
+    "benefit": "no stretched cliff UVs",
+    "genres": "Open World, RPG",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "irregular cliffs with world alignment",
+    "avoid": "moving skins or tight bandwidth",
+    "cost": {
+      "cpu": "low",
+      "gpu": "high",
+      "memory": "high",
+      "rationale": "three projections per layer with repeated taps"
+    },
+    "mobile": "avoid by default",
+    "interaction": "object space for moving props; reorient normals",
+    "example": "w=abs(N); w/=dot(w,vec3(1)); c=yz*w.x+xz*w.y+xy*w.z",
+    "alternative": "one dominant axis",
+    "verify": "orbit steep faces and move object",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html"
+  },
+  {
+    "name": "Subsurface Scattering",
+    "mechanism": "Approximate light transport beneath a surface",
+    "benefit": "softer wax and skin terminators",
+    "genres": "RPG, Horror",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "correct thickness and scene scale",
+    "avoid": "small characters or hard metal",
+    "cost": {
+      "cpu": "low",
+      "gpu": "high",
+      "memory": "high",
+      "rationale": "diffusion taps and intermediate buffers"
+    },
+    "mobile": "avoid by default",
+    "interaction": "mask eyes; avoid stacking bloom",
+    "example": "skin=mix(diffuse,blurredDiffuse,thickness*mask)",
+    "alternative": "wrapped diffuse",
+    "verify": "backlight thin edges and inspect bleeding",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html"
+  }
+]

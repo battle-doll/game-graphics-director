@@ -1,0 +1,170 @@
+[
+  {
+    "name": "Parallax Scrolling",
+    "mechanism": "Scroll layers by distinct camera ratios",
+    "benefit": "sense of travel",
+    "genres": "Platformer, Action",
+    "engines": "Phaser 3, Godot 2D, PixiJS, Canvas 2D (baked alternatives for shader effects)",
+    "apply": "repeatable background",
+    "avoid": "fixed tactical grid",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "medium",
+      "rationale": "layer transforms and background textures"
+    },
+    "mobile": "suitable",
+    "interaction": "separate collision plane from visual scroll",
+    "example": "far.setScrollFactor(0.2)",
+    "alternative": "single gradient",
+    "verify": "pan beyond tile seam",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/2d/2d_parallax.html"
+  },
+  {
+    "name": "Sprite Normal Mapping",
+    "mechanism": "Light sprite texels from normals",
+    "benefit": "modeled volume",
+    "genres": "Action, Horror",
+    "engines": "Phaser 3, Godot 2D, PixiJS, Canvas 2D (baked alternatives for shader effects)",
+    "apply": "aligned normal frames",
+    "avoid": "flat pixel silhouettes",
+    "cost": {
+      "cpu": "low",
+      "gpu": "medium",
+      "memory": "medium",
+      "rationale": "paired texture and light dot products"
+    },
+    "mobile": "conditional",
+    "interaction": "flip tangent orientation with sprite",
+    "example": "sprite.setPipeline('Light2D')",
+    "alternative": "paint directional variants",
+    "verify": "flip sprite under a moving point light",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/2d/2d_lights_and_shadows.html"
+  },
+  {
+    "name": "Dynamic 2D Lighting",
+    "mechanism": "Accumulate local light contribution",
+    "benefit": "mood and guidance",
+    "genres": "Horror, RPG",
+    "engines": "Phaser 3, Godot 2D, PixiJS, Canvas 2D (baked alternatives for shader effects)",
+    "apply": "layer masks separate HUD",
+    "avoid": "overlapping full-screen lights",
+    "cost": {
+      "cpu": "low",
+      "gpu": "medium",
+      "memory": "medium",
+      "rationale": "blended light footprints and masks"
+    },
+    "mobile": "conditional",
+    "interaction": "pair normals or additive sprites with ambient floor",
+    "example": "lamp.setBlendMode(Phaser.BlendModes.ADD)",
+    "alternative": "baked glow",
+    "verify": "measure darkest path and overlap",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/2d/2d_lights_and_shadows.html"
+  },
+  {
+    "name": "Sprite Shadows",
+    "mechanism": "Place a compressed contact silhouette on floor",
+    "benefit": "jump and landing cues",
+    "genres": "Platformer, Action",
+    "engines": "Phaser 3, Godot 2D, PixiJS, Canvas 2D (baked alternatives for shader effects)",
+    "apply": "known ground projection",
+    "avoid": "no supporting surface",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "low",
+      "rationale": "one extra quad per actor"
+    },
+    "mobile": "suitable",
+    "interaction": "drive from height not sprite bottom",
+    "example": "shadow.scaleX=1/(1+height*0.01)",
+    "alternative": "small painted ellipse",
+    "verify": "check jump apex and slopes",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/2d/2d_lights_and_shadows.html"
+  },
+  {
+    "name": "Pixel Perfect Rendering",
+    "mechanism": "Snap final coordinates to a grid",
+    "benefit": "crisp texel edges",
+    "genres": "Pixel Art, Puzzle",
+    "engines": "Phaser 3, Godot 2D, PixiJS, Canvas 2D (baked alternatives for shader effects)",
+    "apply": "integer render scale",
+    "avoid": "smooth vector camera",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "low",
+      "rationale": "nearest sampling, integer transforms"
+    },
+    "mobile": "suitable",
+    "interaction": "disable smoothing after resize; keep physics fractional",
+    "example": "ctx.imageSmoothingEnabled=false",
+    "alternative": "fixed logical canvas with letterboxing",
+    "verify": "compare one-pixel checkerboard at two DPRs",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html"
+  },
+  {
+    "name": "Sprite Batching",
+    "mechanism": "Group compatible ordered sprites",
+    "benefit": "more characters without submission stalls",
+    "genres": "Casual, Strategy",
+    "engines": "Phaser 3, Godot 2D, PixiJS, Canvas 2D (baked alternatives for shader effects)",
+    "apply": "shared texture and blend",
+    "avoid": "transparency requires reordering",
+    "cost": {
+      "cpu": "medium",
+      "gpu": "low",
+      "memory": "medium",
+      "rationale": "CPU builds shared quad buffer"
+    },
+    "mobile": "suitable",
+    "interaction": "combine with atlases; preserve depth order",
+    "example": "submitRun(atlas,blend,orderedQuads)",
+    "alternative": "cache static layer",
+    "verify": "inspect draw calls and overlaps",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/performance/optimizing_3d_performance.html"
+  },
+  {
+    "name": "Texture Atlas",
+    "mechanism": "Pack related frames with UV regions",
+    "benefit": "consistent sprite density",
+    "genres": "Action, Casual",
+    "engines": "Phaser 3, Godot 2D, PixiJS, Canvas 2D (baked alternatives for shader effects)",
+    "apply": "co-visible sprites",
+    "avoid": "unrelated rarely used sets",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "medium",
+      "rationale": "larger page, fewer binds"
+    },
+    "mobile": "suitable",
+    "interaction": "extrude borders for filtered mips",
+    "example": "this.add.image(x,y,'heroes','idle-0')",
+    "alternative": "small sprite sheet",
+    "verify": "check edge bleed at half scale",
+    "source": "https://docs.phaser.io/phaser/concepts/textures"
+  },
+  {
+    "name": "Layer Composition",
+    "mechanism": "Separate sky, world, effects and HUD",
+    "benefit": "clear hierarchy",
+    "genres": "Puzzle, Platformer",
+    "engines": "Phaser 3, Godot 2D, PixiJS, Canvas 2D (baked alternatives for shader effects)",
+    "apply": "known depth contract",
+    "avoid": "transparent planes dominate fill",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "medium",
+      "rationale": "ordered surfaces; offscreen buffers optional"
+    },
+    "mobile": "suitable",
+    "interaction": "keep HUD independent of camera shake",
+    "example": "hud.setScrollFactor(0).setDepth(100)",
+    "alternative": "one precomposed backdrop",
+    "verify": "inspect character crossing every layer",
+    "source": "https://docs.phaser.io/phaser/concepts/cameras"
+  }
+]

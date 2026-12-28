@@ -1,0 +1,9 @@
+node_modules/
+.runs/
+dist/
+*.log
+.env*
+*.tmp
+ggd.preset.json
+coverage/
+.playwright/

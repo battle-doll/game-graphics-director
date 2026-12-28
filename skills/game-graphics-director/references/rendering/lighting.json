@@ -1,0 +1,212 @@
+[
+  {
+    "name": "HDRI Environment",
+    "mechanism": "Sample high-range panoramic radiance",
+    "benefit": "coherent sky highlights",
+    "genres": "Racing, Simulation",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "licensed unclipped panorama",
+    "avoid": "art direction requires flat tones",
+    "cost": {
+      "cpu": "medium",
+      "gpu": "medium",
+      "memory": "high",
+      "rationale": "one-off conversion and floating-point mips"
+    },
+    "mobile": "conditional",
+    "interaction": "match exposure and sun direction; dispose source after conversion",
+    "example": "scene.environment=pmrem.fromEquirectangular(hdr).texture",
+    "alternative": "gradient hemisphere",
+    "verify": "rotate probe and check highlight direction",
+    "source": "https://threejs.org/docs/pages/PMREMGenerator.html"
+  },
+  {
+    "name": "Image Based Lighting",
+    "mechanism": "Convolve environment by reflection lobe",
+    "benefit": "readable metals in shade",
+    "genres": "Racing, TPS",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "filtered probe and linear lighting",
+    "avoid": "rapid interior transitions with one probe",
+    "cost": {
+      "cpu": "low",
+      "gpu": "medium",
+      "memory": "medium",
+      "rationale": "prefilter once then roughness LOD fetches"
+    },
+    "mobile": "suitable",
+    "interaction": "depends on material roughness and probe placement",
+    "example": "scene.environment=pmrem.fromCubemap(cube).texture",
+    "alternative": "hemisphere plus painted glint",
+    "verify": "inspect roughness ramp at two angles",
+    "source": "https://threejs.org/docs/pages/PMREMGenerator.html"
+  },
+  {
+    "name": "Global Illumination",
+    "mechanism": "Accumulate bounced light transport",
+    "benefit": "colored bounce and readable interiors",
+    "genres": "Horror, RPG",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "lighting budget for indirect paths",
+    "avoid": "fast low-end builds",
+    "cost": {
+      "cpu": "medium",
+      "gpu": "high",
+      "memory": "high",
+      "rationale": "indirect visibility and history volumes"
+    },
+    "mobile": "avoid by default",
+    "interaction": "avoid double counting lightmap indirect",
+    "example": "indirect=sampleIrradiance(worldPos,N)*diffuse",
+    "alternative": "paint bounce or bake",
+    "verify": "compare corners before and after a door opens",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/introduction_to_global_illumination.html"
+  },
+  {
+    "name": "Light Baking",
+    "mechanism": "Precompute irradiance into static UV charts",
+    "benefit": "stable indirect shadows",
+    "genres": "Puzzle, Strategy",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "fixed architecture and lights",
+    "avoid": "moving walls or dynamic sun",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "medium",
+      "rationale": "offline solve; atlas resident at runtime"
+    },
+    "mobile": "suitable",
+    "interaction": "non-overlap UV2 and padding; probe actors",
+    "example": "material.lightMap=irradianceAtlas",
+    "alternative": "vertex colors",
+    "verify": "check chart seams at low mip and actor match",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/using_lightmap_gi.html"
+  },
+  {
+    "name": "Soft Shadows",
+    "mechanism": "Filter binary shadow visibility",
+    "benefit": "gentler contact edges",
+    "genres": "Action, Racing",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "bounded key light frustum",
+    "avoid": "many shadowed lights",
+    "cost": {
+      "cpu": "medium",
+      "gpu": "medium",
+      "memory": "medium",
+      "rationale": "caster rendering plus filtered depth taps"
+    },
+    "mobile": "conditional",
+    "interaction": "balance normal bias against detachment",
+    "example": "renderer.shadowMap.type=THREE.PCFShadowMap",
+    "alternative": "projected blob",
+    "verify": "inspect tire edges at grazing light",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html"
+  },
+  {
+    "name": "Contact Shadows",
+    "mechanism": "Trace near-surface occlusion toward light",
+    "benefit": "feet and wheels sit on ground",
+    "genres": "Racing, TPS",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "tight depth precision",
+    "avoid": "thin offscreen occluders",
+    "cost": {
+      "cpu": "low",
+      "gpu": "medium",
+      "memory": "medium",
+      "rationale": "short screen rays require depth"
+    },
+    "mobile": "conditional",
+    "interaction": "complement distant shadow map; avoid AO doubling",
+    "example": "visibility*=traceDepth(P,L,shortRange)",
+    "alternative": "multiply a soft ellipse at contact",
+    "verify": "move feet past frame edge",
+    "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/contact-shadows-in-unreal-engine"
+  },
+  {
+    "name": "Cascaded Shadow Maps",
+    "mechanism": "Fit shadow frusta to camera slices",
+    "benefit": "sharp nearby long-range shadows",
+    "genres": "Open World, FPS",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "large view distance",
+    "avoid": "single room",
+    "cost": {
+      "cpu": "high",
+      "gpu": "high",
+      "memory": "high",
+      "rationale": "draw each split and store depth maps"
+    },
+    "mobile": "conditional",
+    "interaction": "snap projections to texels; fade split transitions",
+    "example": "split=near*pow(far/near,float(i)/count)",
+    "alternative": "one local map and distant bake",
+    "verify": "drive across every split",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html"
+  },
+  {
+    "name": "Ambient Occlusion",
+    "mechanism": "Attenuate indirect light in concavities",
+    "benefit": "joint separation",
+    "genres": "RPG, Strategy",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "quality cavity UVs",
+    "avoid": "painted shadows already strong",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "medium",
+      "rationale": "precomputed scalar channel per surface"
+    },
+    "mobile": "suitable",
+    "interaction": "avoid multiplying direct light or duplicating SSAO",
+    "example": "material.aoMap=orm",
+    "alternative": "vertex AO",
+    "verify": "inspect cavities with direct key disabled",
+    "source": "https://threejs.org/docs/pages/MeshStandardMaterial.html"
+  },
+  {
+    "name": "SSAO",
+    "mechanism": "Estimate obscurance from nearby depth samples",
+    "benefit": "dynamic crevice shading",
+    "genres": "TPS, Horror",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "good depth and normals",
+    "avoid": "transparent layers dominate",
+    "cost": {
+      "cpu": "low",
+      "gpu": "high",
+      "memory": "high",
+      "rationale": "depth neighborhood and denoise targets"
+    },
+    "mobile": "avoid by default",
+    "interaction": "bilateral blur; depth discontinuities halo",
+    "example": "ao=1.0-occludedSamples/sampleCount",
+    "alternative": "baked cavity",
+    "verify": "pan across silhouettes against bright sky",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html"
+  },
+  {
+    "name": "GTAO",
+    "mechanism": "Integrate visible arcs along sampled horizons",
+    "benefit": "consistent broad contact",
+    "genres": "FPS, Simulation",
+    "engines": "Three.js / R3F, WebGL2 custom shaders, Godot, Unity, Unreal (pipeline dependent)",
+    "apply": "depth reconstruction stable",
+    "avoid": "fast cuts with unstable history",
+    "cost": {
+      "cpu": "low",
+      "gpu": "high",
+      "memory": "high",
+      "rationale": "multi-direction horizon search and filtering"
+    },
+    "mobile": "avoid by default",
+    "interaction": "reproject cautiously; replace rather than stack SSAO",
+    "example": "composer.addPass(new GTAOPass(scene,camera,w,h))",
+    "alternative": "short-radius SSAO",
+    "verify": "check corner darkness, halos and temporal lag",
+    "source": "https://threejs.org/docs/pages/GTAOPass.html"
+  }
+]

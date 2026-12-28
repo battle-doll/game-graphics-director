@@ -1,0 +1,149 @@
+[
+  {
+    "name": "Animation Blending",
+    "mechanism": "Blend clips by velocity or state",
+    "benefit": "continuous transitions",
+    "genres": "TPS, Racing",
+    "engines": "Three.js / R3F, Godot, Unreal, Unity; Phaser 3 for camera and 2D timing",
+    "apply": "compatible poses",
+    "avoid": "mismatched root motion",
+    "cost": {
+      "cpu": "medium",
+      "gpu": "low",
+      "memory": "medium",
+      "rationale": "sample multiple tracks and interpolate joints"
+    },
+    "mobile": "suitable",
+    "interaction": "match gait phase; keep hit event authority",
+    "example": "walk.crossFadeTo(run,0.18,true)",
+    "alternative": "keyed transition",
+    "verify": "inspect foot slide at half speed",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html"
+  },
+  {
+    "name": "Inverse Kinematics",
+    "mechanism": "Solve joint chain toward contact goal",
+    "benefit": "planted hands and feet",
+    "genres": "TPS, RPG",
+    "engines": "Three.js / R3F, Godot, Unreal, Unity; Phaser 3 for camera and 2D timing",
+    "apply": "stable target and limits",
+    "avoid": "unreachable goals without clamps",
+    "cost": {
+      "cpu": "medium",
+      "gpu": "low",
+      "memory": "low",
+      "rationale": "iterative joint solve each update"
+    },
+    "mobile": "conditional",
+    "interaction": "after base pose; do not change collisions",
+    "example": "solver.update()",
+    "alternative": "authored reach pose",
+    "verify": "walk stairs and test singular poses",
+    "source": "https://threejs.org/docs/pages/CCDIKSolver.html"
+  },
+  {
+    "name": "Secondary Motion",
+    "mechanism": "Lag accessories behind parent motion",
+    "benefit": "weight and follow-through",
+    "genres": "Anime, RPG",
+    "engines": "Three.js / R3F, Godot, Unreal, Unity; Phaser 3 for camera and 2D timing",
+    "apply": "non-gameplay attachments",
+    "avoid": "targeting landmarks",
+    "cost": {
+      "cpu": "medium",
+      "gpu": "low",
+      "memory": "low",
+      "rationale": "integrate a few damped chains"
+    },
+    "mobile": "suitable",
+    "interaction": "clamp dt and reset on teleport",
+    "example": "v+=(k*(goal-x)-d*v)*dt; x+=v*dt",
+    "alternative": "delayed keys",
+    "verify": "inspect pause, resume and low FPS",
+    "source": "https://docs.godotengine.org/en/4.4/classes/class_springbonesimulator3d.html"
+  },
+  {
+    "name": "Camera Damping",
+    "mechanism": "Exponential approach to target",
+    "benefit": "remove abrupt jitter",
+    "genres": "Racing, Platformer",
+    "engines": "Three.js / R3F, Godot, Unreal, Unity; Phaser 3 for camera and 2D timing",
+    "apply": "follow camera",
+    "avoid": "precise first-person aim",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "low",
+      "rationale": "constant transform math"
+    },
+    "mobile": "suitable",
+    "interaction": "reset on cut; separate from input",
+    "example": "x+=(goal-x)*(1-Math.exp(-k*dt))",
+    "alternative": "dead zone",
+    "verify": "compare catch-up at different frame rates",
+    "source": "https://docs.godotengine.org/en/stable/classes/class_camera2d.html"
+  },
+  {
+    "name": "Camera Shake",
+    "mechanism": "Decay a short impulse",
+    "benefit": "hit emphasis",
+    "genres": "FPS, Action",
+    "engines": "Three.js / R3F, Godot, Unreal, Unity; Phaser 3 for camera and 2D timing",
+    "apply": "optional and user-controllable",
+    "avoid": "motion sensitivity or target lock",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "low",
+      "rationale": "seeded transform offset"
+    },
+    "mobile": "suitable",
+    "interaction": "HUD stays steady; never affect ray aim",
+    "example": "camera.shake(80,0.003)",
+    "alternative": "brief sprite squash",
+    "verify": "compare input ray and reduced-motion mode",
+    "source": "https://docs.phaser.io/phaser/concepts/cameras"
+  },
+  {
+    "name": "Cinematic Composition",
+    "mechanism": "Place focal subject with lead room",
+    "benefit": "direct attention",
+    "genres": "RPG, Horror",
+    "engines": "Three.js / R3F, Godot, Unreal, Unity; Phaser 3 for camera and 2D timing",
+    "apply": "scripted traversal",
+    "avoid": "camera hides affordances",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "low",
+      "rationale": "framing without extra passes"
+    },
+    "mobile": "suitable",
+    "interaction": "respect aspect and UI safe zones",
+    "example": "lookAt=subject+forward*lead",
+    "alternative": "recenter camera",
+    "verify": "scrub scene across aspect ratios",
+    "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/cinematic-cameras-in-unreal-engine"
+  },
+  {
+    "name": "Animation Timing",
+    "mechanism": "Space holds, anticipation and recovery",
+    "benefit": "readable intent",
+    "genres": "Action, Pixel Art",
+    "engines": "Three.js / R3F, Godot, Unreal, Unity; Phaser 3 for camera and 2D timing",
+    "apply": "known gameplay event markers",
+    "avoid": "changes alter active frames",
+    "cost": {
+      "cpu": "low",
+      "gpu": "low",
+      "memory": "low",
+      "rationale": "fixed pose selection"
+    },
+    "mobile": "suitable",
+    "interaction": "tie visual samples to simulation clock",
+    "example": "pose=frames[Math.floor(t*fps)%frames.length]",
+    "alternative": "two key poses",
+    "verify": "compare hit tick with sprite contact",
+    "source": "https://docs.godotengine.org/en/stable/tutorials/animation/introduction.html"
+  }
+]

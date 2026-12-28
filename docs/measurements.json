@@ -1,0 +1,716 @@
+{
+  "date": "2026-12-28",
+  "sceneWindow": "45 warm-up + 240 measured frames, 960x540 DPR 1",
+  "device": "RTX 3070 / ANGLE D3D11",
+  "browser": "161.0.8219.4",
+  "livePlay": {
+    "frames": 360,
+    "elapsedMs": 6005.8,
+    "updatesPerSecond": 59.94205601252123,
+    "p95Ms": 18.300000000000182,
+    "width": 1600,
+    "height": 900
+  },
+  "inputs": [
+    {
+      "scene": "Night Run",
+      "runtime": "Three.js r188 / WebGL2",
+      "config": {
+        "profile": "High",
+        "effects": [
+          "light",
+          "contact",
+          "depth",
+          "road",
+          "reflections",
+          "rain",
+          "glow"
+        ],
+        "style": "cinematic night, rain on industrial expressway",
+        "enhanced": true
+      },
+      "baseline": {
+        "frames": 240,
+        "fps": 165.017,
+        "low1": 161.29,
+        "p50": 6.1,
+        "p95": 6.1,
+        "p99": 6.2,
+        "cpuMs": 0.936,
+        "gpuMs": 2.704,
+        "gpuSamples": 240,
+        "disjoint": false,
+        "drawCalls": 157.733,
+        "triangles": 239475.05,
+        "textureCount": 29,
+        "gpuMemoryEstimateBytes": 31455888,
+        "heapBytes": 28568522,
+        "loadMs": 531.7,
+        "shaderStutterMs": null,
+        "shaderApi": {
+          "calls": 96,
+          "peakSyncMs": 0.10000000055879354,
+          "totalSyncMs": 0.30000000074505806
+        },
+        "assetBytes": 6881944,
+        "resourceGrowth": [],
+        "contextLost": false,
+        "resources": {
+          "start": {
+            "textures": 29,
+            "geometries": 89,
+            "programs": 32,
+            "rgbaEstimate": 31455888
+          },
+          "end": {
+            "textures": 29,
+            "geometries": 89,
+            "programs": 32,
+            "rgbaEstimate": 31455888
+          }
+        }
+      },
+      "trial": {
+        "frames": 240,
+        "fps": 165.005,
+        "low1": 161.29,
+        "p50": 6.1,
+        "p95": 6.1,
+        "p99": 6.2,
+        "cpuMs": 2.732,
+        "gpuMs": 4.719,
+        "gpuSamples": 240,
+        "disjoint": false,
+        "drawCalls": 774.321,
+        "triangles": 761397.975,
+        "textureCount": 29,
+        "gpuMemoryEstimateBytes": 31455888,
+        "heapBytes": 37734438,
+        "loadMs": 334,
+        "shaderStutterMs": null,
+        "shaderApi": {
+          "calls": 69,
+          "peakSyncMs": 0.19999999925494194,
+          "totalSyncMs": 0.40000000037252903
+        },
+        "assetBytes": 6881944,
+        "resourceGrowth": [],
+        "contextLost": false,
+        "resources": {
+          "start": {
+            "textures": 29,
+            "geometries": 89,
+            "programs": 23,
+            "rgbaEstimate": 31455888
+          },
+          "end": {
+            "textures": 29,
+            "geometries": 89,
+            "programs": 23,
+            "rgbaEstimate": 31455888
+          }
+        }
+      },
+      "automatedProblems": [],
+      "review": {
+        "before": {
+          "normalized": 64,
+          "points": 64,
+          "possible": 100,
+          "detail": {
+            "Lighting": {
+              "earned": 3,
+              "weight": 15,
+              "failed": [
+                "key direction",
+                "readable shadow side",
+                "grounding",
+                "highlights retained"
+              ]
+            },
+            "Materials": {
+              "earned": 9,
+              "weight": 15,
+              "failed": [
+                "stable highlights",
+                "detail survives distance"
+              ]
+            },
+            "Composition": {
+              "earned": 8,
+              "weight": 10,
+              "failed": [
+                "depth order"
+              ]
+            },
+            "Environment": {
+              "earned": 6,
+              "weight": 10,
+              "failed": [
+                "depth separation",
+                "controlled repetition"
+              ]
+            },
+            "Animation": {
+              "earned": 8,
+              "weight": 10,
+              "failed": [
+                "follow-through"
+              ]
+            },
+            "Visual Effects": {
+              "earned": 6,
+              "weight": 10,
+              "failed": [
+                "impact cue",
+                "clean decay"
+              ]
+            },
+            "Art Consistency": {
+              "earned": 6,
+              "weight": 10,
+              "failed": [
+                "edge treatment",
+                "detail scale"
+              ]
+            },
+            "Readability": {
+              "earned": 10,
+              "weight": 10,
+              "failed": []
+            },
+            "Visual Stability": {
+              "earned": 8,
+              "weight": 10,
+              "failed": [
+                "no shimmer"
+              ]
+            }
+          }
+        },
+        "after": {
+          "normalized": 84,
+          "points": 84,
+          "possible": 100,
+          "detail": {
+            "Lighting": {
+              "earned": 12,
+              "weight": 15,
+              "failed": [
+                "highlights retained"
+              ]
+            },
+            "Materials": {
+              "earned": 12,
+              "weight": 15,
+              "failed": [
+                "detail survives distance"
+              ]
+            },
+            "Composition": {
+              "earned": 10,
+              "weight": 10,
+              "failed": []
+            },
+            "Environment": {
+              "earned": 8,
+              "weight": 10,
+              "failed": [
+                "controlled repetition"
+              ]
+            },
+            "Animation": {
+              "earned": 8,
+              "weight": 10,
+              "failed": [
+                "follow-through"
+              ]
+            },
+            "Visual Effects": {
+              "earned": 8,
+              "weight": 10,
+              "failed": [
+                "restrained coverage"
+              ]
+            },
+            "Art Consistency": {
+              "earned": 8,
+              "weight": 10,
+              "failed": [
+                "edge treatment"
+              ]
+            },
+            "Readability": {
+              "earned": 10,
+              "weight": 10,
+              "failed": []
+            },
+            "Visual Stability": {
+              "earned": 8,
+              "weight": 10,
+              "failed": [
+                "no shimmer"
+              ]
+            }
+          }
+        },
+        "reviewer": "Agent visual inspection of the included demo (not an independent human study)",
+        "note": "Same turn and boost, ticks 0/205/692/693. Road sheen anchors the rear tires, wet paint catches lateral lighting, fog separates the flyovers, and the lane remains legible at speed. Both presets include the same mechanical deployment. Small lamp cores clip, distant windows repeat and fine rain/guardrails can alias. No persistent trails or state divergence observed. Checks cover sampled frames, control tests and bounded repeated resets, not a soak test or all cameras. The contact proxy does not use a shadow map.",
+        "exclusions": "",
+        "tests": {
+          "geometry": "PASS",
+          "textures": "PASS",
+          "black screen": "PASS",
+          "shaders": "PASS",
+          "Z-fighting": "PASS",
+          "shadow acne": "PASS",
+          "light leaks": "PASS",
+          "flicker": "PASS",
+          "ghosting": "PASS",
+          "bloom": "PASS",
+          "HUD": "PASS",
+          "gameplay": "PASS",
+          "resource lifetime": "PASS"
+        }
+      }
+    },
+    {
+      "scene": "Frost Sprint",
+      "runtime": "Three.js r188 / WebGL2",
+      "config": {
+        "profile": "High",
+        "effects": [
+          "light",
+          "contact",
+          "depth",
+          "ice",
+          "shadow",
+          "snow"
+        ],
+        "style": "low poly alpine",
+        "enhanced": true
+      },
+      "baseline": {
+        "frames": 240,
+        "fps": 165.005,
+        "low1": 161.29,
+        "p50": 6.1,
+        "p95": 6.1,
+        "p99": 6.2,
+        "cpuMs": 0.466,
+        "gpuMs": 0.331,
+        "gpuSamples": 240,
+        "disjoint": false,
+        "drawCalls": 89.646,
+        "triangles": 83840,
+        "textureCount": 8,
+        "gpuMemoryEstimateBytes": 4554752,
+        "heapBytes": 10909652,
+        "loadMs": 341.7,
+        "shaderStutterMs": null,
+        "shaderApi": {
+          "calls": 57,
+          "peakSyncMs": 0.10000000055879354,
+          "totalSyncMs": 0.40000000037252903
+        },
+        "assetBytes": 580515,
+        "resourceGrowth": [],
+        "contextLost": false,
+        "resources": {
+          "start": {
+            "textures": 8,
+            "geometries": 21,
+            "programs": 19,
+            "rgbaEstimate": 4554752
+          },
+          "end": {
+            "textures": 8,
+            "geometries": 21,
+            "programs": 19,
+            "rgbaEstimate": 4554752
+          }
+        }
+      },
+      "trial": {
+        "frames": 240,
+        "fps": 165.017,
+        "low1": 161.29,
+        "p50": 6.1,
+        "p95": 6.2,
+        "p99": 6.2,
+        "cpuMs": 0.727,
+        "gpuMs": 0.624,
+        "gpuSamples": 240,
+        "disjoint": false,
+        "drawCalls": 138.071,
+        "triangles": 104184,
+        "textureCount": 8,
+        "gpuMemoryEstimateBytes": 4554752,
+        "heapBytes": 10695376,
+        "loadMs": 79.3,
+        "shaderStutterMs": null,
+        "shaderApi": {
+          "calls": 42,
+          "peakSyncMs": 0.20000000018626451,
+          "totalSyncMs": 0.20000000018626451
+        },
+        "assetBytes": 580515,
+        "resourceGrowth": [],
+        "contextLost": false,
+        "resources": {
+          "start": {
+            "textures": 8,
+            "geometries": 21,
+            "programs": 14,
+            "rgbaEstimate": 4554752
+          },
+          "end": {
+            "textures": 8,
+            "geometries": 21,
+            "programs": 14,
+            "rgbaEstimate": 4554752
+          }
+        }
+      },
+      "automatedProblems": [],
+      "review": null
+    },
+    {
+      "scene": "Phaser action",
+      "runtime": "Phaser 3.90.0 / WebGL",
+      "config": {
+        "profile": "High",
+        "effects": [
+          "layers",
+          "sparks",
+          "rim",
+          "aura"
+        ],
+        "style": "illustrated silhouettes",
+        "enhanced": true
+      },
+      "baseline": {
+        "frames": 240,
+        "fps": 165.005,
+        "low1": 161.29,
+        "p50": 6.1,
+        "p95": 6.2,
+        "p99": 6.2,
+        "cpuMs": 0.16,
+        "gpuMs": null,
+        "gpuSamples": 0,
+        "disjoint": false,
+        "drawCalls": 1,
+        "triangles": 19.058,
+        "textureCount": 16,
+        "gpuMemoryEstimateBytes": 43271680,
+        "heapBytes": 56323230,
+        "loadMs": 600.1,
+        "shaderStutterMs": null,
+        "shaderApi": {
+          "calls": 93,
+          "peakSyncMs": 0.09999999962747097,
+          "totalSyncMs": 0.3999999985098839
+        },
+        "assetBytes": 1221202,
+        "resourceGrowth": [],
+        "contextLost": false,
+        "resources": {
+          "start": {
+            "textures": 16,
+            "rgbaEstimate": 43271680
+          },
+          "end": {
+            "textures": 16,
+            "rgbaEstimate": 43271680
+          }
+        }
+      },
+      "trial": {
+        "frames": 240,
+        "fps": 165.005,
+        "low1": 160.428,
+        "p50": 6.1,
+        "p95": 6.2,
+        "p99": 6.2,
+        "cpuMs": 0.234,
+        "gpuMs": null,
+        "gpuSamples": 0,
+        "disjoint": false,
+        "drawCalls": 5,
+        "triangles": 157.058,
+        "textureCount": 16,
+        "gpuMemoryEstimateBytes": 43271680,
+        "heapBytes": 56699412,
+        "loadMs": 284.9,
+        "shaderStutterMs": null,
+        "shaderApi": {
+          "calls": 93,
+          "peakSyncMs": 0,
+          "totalSyncMs": 0
+        },
+        "assetBytes": 1221202,
+        "resourceGrowth": [],
+        "contextLost": false,
+        "resources": {
+          "start": {
+            "textures": 16,
+            "rgbaEstimate": 43271680
+          },
+          "end": {
+            "textures": 16,
+            "rgbaEstimate": 43271680
+          }
+        }
+      },
+      "automatedProblems": [],
+      "review": null
+    },
+    {
+      "scene": "R3F",
+      "runtime": "React Three Fiber / Three r188",
+      "config": {
+        "profile": "High",
+        "effects": [
+          "light",
+          "toon"
+        ],
+        "style": "anime",
+        "enhanced": true
+      },
+      "baseline": {
+        "frames": 240,
+        "fps": 165.005,
+        "low1": 161.29,
+        "p50": 6.1,
+        "p95": 6.2,
+        "p99": 6.2,
+        "cpuMs": 0.128,
+        "gpuMs": 0.019,
+        "gpuSamples": 240,
+        "disjoint": false,
+        "drawCalls": 1,
+        "triangles": 4096,
+        "textureCount": 1,
+        "gpuMemoryEstimateBytes": null,
+        "heapBytes": 9449113,
+        "loadMs": 145.6,
+        "shaderStutterMs": null,
+        "shaderApi": {
+          "calls": 3,
+          "peakSyncMs": 0.09999999962747097,
+          "totalSyncMs": 0.09999999962747097
+        },
+        "assetBytes": 1170721,
+        "resourceGrowth": [],
+        "contextLost": false,
+        "resources": {
+          "start": {
+            "textures": 1,
+            "geometries": 1,
+            "programs": 1
+          },
+          "end": {
+            "textures": 1,
+            "geometries": 1,
+            "programs": 1
+          }
+        }
+      },
+      "trial": {
+        "frames": 240,
+        "fps": 165.005,
+        "low1": 161.29,
+        "p50": 6.1,
+        "p95": 6.1,
+        "p99": 6.2,
+        "cpuMs": 0.123,
+        "gpuMs": 0.073,
+        "gpuSamples": 240,
+        "disjoint": false,
+        "drawCalls": 1,
+        "triangles": 4096,
+        "textureCount": 1,
+        "gpuMemoryEstimateBytes": null,
+        "heapBytes": 8846774,
+        "loadMs": 79.4,
+        "shaderStutterMs": null,
+        "shaderApi": {
+          "calls": 6,
+          "peakSyncMs": 0.09999999962747097,
+          "totalSyncMs": 0.09999999962747097
+        },
+        "assetBytes": 1170721,
+        "resourceGrowth": [],
+        "contextLost": false,
+        "resources": {
+          "start": {
+            "textures": 1,
+            "geometries": 1,
+            "programs": 2
+          },
+          "end": {
+            "textures": 1,
+            "geometries": 1,
+            "programs": 2
+          }
+        }
+      },
+      "automatedProblems": [],
+      "review": null
+    },
+    {
+      "scene": "WebGL2",
+      "runtime": "WebGL2",
+      "config": {
+        "profile": "High",
+        "effects": [
+          "rim"
+        ],
+        "style": "flat graphic",
+        "enhanced": true
+      },
+      "baseline": {
+        "frames": 240,
+        "fps": 164.982,
+        "low1": 161.29,
+        "p50": 6.1,
+        "p95": 6.2,
+        "p99": 6.2,
+        "cpuMs": 0.032,
+        "gpuMs": 0.006,
+        "gpuSamples": 240,
+        "disjoint": false,
+        "drawCalls": 1,
+        "triangles": 1,
+        "textureCount": null,
+        "gpuMemoryEstimateBytes": null,
+        "heapBytes": 3210092,
+        "loadMs": 287.4,
+        "shaderStutterMs": null,
+        "shaderApi": {
+          "calls": 3,
+          "peakSyncMs": 0,
+          "totalSyncMs": 0
+        },
+        "assetBytes": 5137,
+        "resourceGrowth": [],
+        "contextLost": false,
+        "resources": {
+          "start": {},
+          "end": {}
+        }
+      },
+      "trial": {
+        "frames": 240,
+        "fps": 165.028,
+        "low1": 161.29,
+        "p50": 6.1,
+        "p95": 6.2,
+        "p99": 6.2,
+        "cpuMs": 0.03,
+        "gpuMs": 0.051,
+        "gpuSamples": 240,
+        "disjoint": false,
+        "drawCalls": 1,
+        "triangles": 1,
+        "textureCount": null,
+        "gpuMemoryEstimateBytes": null,
+        "heapBytes": 3182510,
+        "loadMs": 35,
+        "shaderStutterMs": null,
+        "shaderApi": {
+          "calls": 3,
+          "peakSyncMs": 0,
+          "totalSyncMs": 0
+        },
+        "assetBytes": 5137,
+        "resourceGrowth": [],
+        "contextLost": false,
+        "resources": {
+          "start": {},
+          "end": {}
+        }
+      },
+      "automatedProblems": [],
+      "review": null
+    },
+    {
+      "scene": "Canvas",
+      "runtime": "Canvas 2D",
+      "config": {
+        "profile": "High",
+        "effects": [
+          "contrast",
+          "aura"
+        ],
+        "style": "flat graphic",
+        "enhanced": true
+      },
+      "baseline": {
+        "frames": 240,
+        "fps": 165.017,
+        "low1": 160.428,
+        "p50": 6.1,
+        "p95": 6.2,
+        "p99": 6.2,
+        "cpuMs": 0.034,
+        "gpuMs": null,
+        "gpuSamples": 0,
+        "disjoint": false,
+        "drawCalls": null,
+        "triangles": null,
+        "textureCount": null,
+        "gpuMemoryEstimateBytes": null,
+        "heapBytes": 3189695,
+        "loadMs": 90.7,
+        "shaderStutterMs": null,
+        "shaderApi": {
+          "calls": 0,
+          "peakSyncMs": 0,
+          "totalSyncMs": 0
+        },
+        "assetBytes": 4735,
+        "resourceGrowth": [],
+        "contextLost": false,
+        "resources": {
+          "start": {},
+          "end": {}
+        }
+      },
+      "trial": {
+        "frames": 240,
+        "fps": 164.994,
+        "low1": 160.428,
+        "p50": 6.1,
+        "p95": 6.2,
+        "p99": 6.2,
+        "cpuMs": 0.035,
+        "gpuMs": null,
+        "gpuSamples": 0,
+        "disjoint": false,
+        "drawCalls": null,
+        "triangles": null,
+        "textureCount": null,
+        "gpuMemoryEstimateBytes": null,
+        "heapBytes": 3185778,
+        "loadMs": 35,
+        "shaderStutterMs": null,
+        "shaderApi": {
+          "calls": 0,
+          "peakSyncMs": 0,
+          "totalSyncMs": 0
+        },
+        "assetBytes": 4735,
+        "resourceGrowth": [],
+        "contextLost": false,
+        "resources": {
+          "start": {},
+          "end": {}
+        }
+      },
+      "automatedProblems": [],
+      "review": null
+    }
+  ]
+}

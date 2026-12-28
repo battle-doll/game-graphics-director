@@ -1,0 +1,8 @@
+interface:
+  display_name: "Game Graphics Director"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  short_description: "Audit game visuals and compare rendering costs"
+  default_prompt: "Use $game-graphics-director to audit this game and prioritize visual fixes within budget."
+policy:
+  allow_implicit_invocation: true

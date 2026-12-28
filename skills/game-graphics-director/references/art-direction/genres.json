@@ -1,0 +1,17 @@
+{
+  "Racing": "Keep lane vanishing point and lateral speed cues; reject blur that obscures gates.",
+  "FPS": "Protect reticle contrast and input latency; measure muzzle-flash occlusion.",
+  "TPS": "Check shoulder silhouette, cover camera and crosshair alignment.",
+  "RPG": "Prioritize face lighting, material identity and gear silhouettes.",
+  "Action": "Budget impact frames, avoid obscuring tells and preserve attack timing.",
+  "Strategy": "Prioritize unit grouping and zoom-level readability over texture detail.",
+  "Simulation": "Check scale, calibrated materials and stable instrument labels.",
+  "Puzzle": "Separate interactables by shape as well as color; immobilize background distractions.",
+  "Casual": "Use restrained rewarding pops, bounded pools and fast starts.",
+  "Platformer": "Preserve floor boundaries and landing projection; test parallax at jumps.",
+  "Survival": "Keep loot distinguishable in vegetation without destroying darkness.",
+  "Horror": "Reserve darks for mood; preserve intentional cues and a visibility floor.",
+  "Open World": "Focus on landmark spacing, streaming, LOD handoff and horizon stability.",
+  "Anime": "Test facial shadow bands, restrained hair glints and outlines at gameplay scale.",
+  "Pixel Art": "Preserve palette, grid, nearest sampling and integer presentation. Avoid automatic PBR, temporal smearing and blur."
+}

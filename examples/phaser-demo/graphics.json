@@ -1,0 +1,9 @@
+{
+  "genre": "Action",
+  "dimension": "2D",
+  "artStyle": "illustrated silhouettes",
+  "camera": "side scroll",
+  "platform": "desktop",
+  "assetLicense": "MIT; original layered canvas sprites",
+  "issues": ["layer separation", "hit readability"]
+}

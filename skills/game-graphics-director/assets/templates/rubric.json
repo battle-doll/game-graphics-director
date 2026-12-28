@@ -1,0 +1,74 @@
+{
+  "Lighting": [
+    15,
+    "key direction",
+    "readable shadow side",
+    "color temperature hierarchy",
+    "grounding",
+    "highlights retained"
+  ],
+  "Materials": [
+    15,
+    "surface classes distinct",
+    "correct scale",
+    "stable highlights",
+    "no distracting seams",
+    "detail survives distance"
+  ],
+  "Composition": [
+    10,
+    "clear focal point",
+    "lead room",
+    "unobstructed action",
+    "depth order",
+    "viewport balance"
+  ],
+  "Environment": [
+    10,
+    "landmarks",
+    "depth separation",
+    "coherent scale",
+    "controlled repetition",
+    "navigable space"
+  ],
+  "Animation": [
+    10,
+    "anticipation",
+    "contact timing",
+    "weight transfer",
+    "follow-through",
+    "smooth camera tracking"
+  ],
+  "Visual Effects": [
+    10,
+    "readable onset",
+    "clear trajectory",
+    "impact cue",
+    "restrained coverage",
+    "clean decay"
+  ],
+  "Art Consistency": [
+    10,
+    "palette",
+    "shape language",
+    "edge treatment",
+    "detail scale",
+    "HUD cohesion"
+  ],
+  "Readability": [
+    10,
+    "player silhouette",
+    "hazard contrast",
+    "path clarity",
+    "legible HUD",
+    "feedback at speed"
+  ],
+  "Visual Stability": [
+    10,
+    "no shimmer",
+    "no ghost trails",
+    "shadow stability",
+    "no popping",
+    "no flashing"
+  ]
+}

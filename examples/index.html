@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  /><link rel="icon" href="data:," />
+  <title>Game Graphics Director</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #081124;
+      color: white;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+    main,
+    main > canvas,
+    #react {
+      width: 100% !important;
+      height: 100% !important;
+      position: absolute;
+      inset: 0;
+    }
+    main > canvas {
+      object-fit: contain;
+    }
+    header,
+    footer,
+    aside,
+    nav,
+    #finish {
+      position: absolute;
+      z-index: 2;
+    }
+    header {
+      top: 4%;
+      left: 3.5%;
+      text-shadow:
+        0 2px 10px #0e1a39,
+        0 1px 3px #001331;
+    }
+    b {
+      font-size: clamp(13px, 2.1vw, 26px);
+      font-weight: 950;
+      font-style: italic;
+      letter-spacing: -0.04em;
+    }
+    i {
+      color: #a5fff5;
+    }
+    output {
+      display: block;
+      font-size: clamp(12px, 1.5vw, 20px);
+      margin-top: 5px;
+      letter-spacing: 0.06em;
+      font-weight: bold;
+      font-variant-numeric: tabular-nums;
+    }
+    aside {
+      top: 4%;
+      right: 3.5%;
+      text-align: right;
+    }
+    button,
+    select {
+      background: #0a1432db;
+      color: white;
+      border: 1px solid #fff5;
+      font: bold 13px Arial;
+      border-radius: 8px;
+      padding: 10px;
+      cursor: pointer;
+    }
+    button:hover {
+      color: #affff4;
+    }
+    section {
+      display: grid;
+      background: #0b142bf5;
+      margin-top: 6px;
+      text-align: left;
+      border-radius: 10px;
+      gap: 9px;
+      padding: 16px;
+      font-size: 14px;
+      max-height: 73vh;
+      overflow: auto;
+    }
+    footer {
+      bottom: 4%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      font-weight: bold;
+      background: #081632ad;
+      white-space: nowrap;
+      border-radius: 6px;
+      padding: 9px 16px;
+    }
+    nav,
+    [hidden] {
+      display: none !important;
+    }
+    #finish {
+      inset: 39% 0 auto;
+      text-align: center;
+      font-weight: 900;
+      font-size: 2em;
+      text-shadow: 0 2px 6px #081124;
+    }
+    @media (pointer: coarse), (max-width: 660px) {
+      footer {
+        display: none;
+      }
+      nav {
+        display: flex !important;
+        inset: auto 3% 4%;
+        gap: 8px;
+      }
+      nav button {
+        padding: 14px;
+      }
+      nav button:nth-child(3) {
+        margin-left: auto;
+      }
+    }
+  </style>
+  <body>
+    <main></main>
+    <header><b></b><output></output></header>
+    <aside>
+      <button id="switch"></button> <button id="settings" aria-label="Graphics settings">☰</button>
+      <section hidden><select aria-label="Quality"></select></section>
+    </aside>
+    <footer></footer>
+    <nav></nav>
+    <div id="finish"></div>
+    <script src="./main.js"></script>
+  </body>
+</html>

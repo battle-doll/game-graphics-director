@@ -1,0 +1,13 @@
+{
+  "name": "game-graphics-director-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "playwright": "1.66.1",
+    "pngjs": "7.0.0"
+  }
+}
