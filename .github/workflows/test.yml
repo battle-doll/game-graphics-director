@@ -1,9 +1,15 @@
 name: Skill validation
 on:
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
   workflow_call:
 permissions:
   contents: read
+concurrency:
+  group: ggd-validation-${{ github.workflow }}-${{ github.event_name }}-${{ startsWith(github.workflow_ref, 'battle-doll/game-graphics-director/.github/workflows/test.yml@') && (github.event_name == 'pull_request' && github.event.pull_request.number || (github.event_name == 'push' && github.ref == 'refs/heads/main' && github.ref)) || github.run_id }}
+  cancel-in-progress: ${{ startsWith(github.workflow_ref, 'battle-doll/game-graphics-director/.github/workflows/test.yml@') && (github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main')) }}
 jobs:
   verify:
     runs-on: ubuntu-latest
